@@ -279,7 +279,7 @@
       </div>
 
       <div class="flex items-center gap-6 text-sm text-slate-400">
-        <a id="link-github" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+        <a id="link-github" href="https://github.com/tbbv4rwdyh-spec" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
           GitHub
         </a>
         <a id="link-x" href="https://x.com/home" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
@@ -310,10 +310,10 @@
     // 1. 輕鬆替換個人品牌名稱與連結 (Easy-to-edit CONFIG)
     // =========================================================================
     const CONFIG = {
-      brandName: 'WTS',             // 導覽列與頁尾顯示的品牌/網站名稱
-      brandInitial: 'W',            // 左上角圓角徽章單字
-      displayName: 'James',         // 自我介紹顯示的名稱
-      githubUrl: 'https://github.com/your-username',
+      brandName: 'WTS',
+      brandInitial: 'W',
+      displayName: 'James',
+      githubUrl: 'https://github.com/tbbv4rwdyh-spec',
       xUrl: 'https://x.com/home',
       email: 'a0919801917@gmail.com',
       year: '2026'
@@ -353,7 +353,9 @@
         footerCopyright: `© ${CONFIG.year} ${CONFIG.brandName}. 極簡深色個人作品集。`,
         modalHighlights: '核心亮點',
         modalSnippet: '實作片段',
-        modalStack: '使用技術'
+        modalStack: '使用技術',
+        modalViewGithub: '前往 GitHub 查看 →',
+        cardInspect: '檢視詳情'
       },
       en: {
         htmlLang: 'en',
@@ -385,7 +387,9 @@
         footerCopyright: `© ${CONFIG.year} ${CONFIG.brandName}. Minimal dark portfolio.`,
         modalHighlights: 'Key Highlights',
         modalSnippet: 'Implementation Snippet',
-        modalStack: 'Tech Stack'
+        modalStack: 'Tech Stack',
+        modalViewGithub: 'View on GitHub →',
+        cardInspect: 'Inspect details'
       }
     };
 
@@ -394,23 +398,41 @@
     // =========================================================================
     const projects = [
       {
-        <div class="project-card" style="background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; margin-bottom: 16px;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-    <h3 style="margin: 0; color: #f0f6fc; font-size: 1.15rem;">
-      BTC-USD Leveraged Trend-Following & Kelly Optimization
-    </h3>
-    <span style="font-size: 0.75rem; color: #58a6ff; border: 1px solid #388bfd66; border-radius: 999px; padding: 2px 10px;">
-      Python · Quant
-    </span>
-  </div>
-  <p style="color: #8b949e; font-size: 0.92rem; line-height: 1.6; margin: 0 0 14px 0;">
-    基於 2016–2026 比特幣歷史資料與 OKX 永續合約費率（Maker 0.02% / Taker 0.05% / 資金費率壓力測試），比較 EMA 12/26 與 EMA 5/13 趨勢追蹤策略，並透過凱利公式分析最佳槓桿倍數與最大回撤（MDD）。
-  </p>
-  <a href="https://github.com/tbbv4rwdyh-spec/btc-leveraged-trend-backtest" target="_blank" rel="noopener noreferrer" style="color: #58a6ff; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
-    View on GitHub →
-  </a>
-</div>
-
+        id: 'btc-leveraged-trend-kelly',
+        category: 'quant',
+        badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+        tags: ['Python', 'OKX Fees', 'Kelly Criterion', 'Backtesting'],
+        repoUrl: 'https://github.com/tbbv4rwdyh-spec/btc-leveraged-trend-backtest',
+        zh: {
+          categoryLabel: '量化與交易',
+          title: 'BTC 槓桿趨勢追蹤與凱利最佳化',
+          subtitle: '2016–2026 回測、OKX 費率與壓力測試',
+          summary: '基於 2016–2026 比特幣歷史資料與 OKX 永續合約費率（Maker 0.02% / Taker 0.05% / 資金費率壓力測試），比較 EMA 12/26 與 EMA 5/13 趨勢追蹤策略，並透過凱利公式分析最佳槓桿倍數與最大回撤（MDD）。',
+          highlights: [
+            'EMA 12/26 的理論 Full-Kelly 約落在 2.25x，而反應更快的 EMA 5/13 右移至約 2.75x–3.0x。',
+            '納入 OKX 永續合約 Maker 0.02% / Taker 0.05% 手續費、0.10% 滑價與 10.95%–20% 年化資金費率進行壓力測試。',
+            '完整實作 .shift(1) 防前視偏誤與單日爆倉歸零保護（clip(lower=-1.0)）。'
+          ]
+        },
+        en: {
+          categoryLabel: 'Quant & Trading',
+          title: 'BTC-USD Leveraged Trend-Following & Kelly Optimization',
+          subtitle: '2016–2026 Backtest, OKX Fees & Stress Testing',
+          summary: 'A quantitative backtesting study on Bitcoin (2016–2026) comparing EMA 12/26 vs. EMA 5/13 trend-following strategies under OKX perpetual swap fees, funding rate stress tests, and Kelly Criterion leverage optimization.',
+          highlights: [
+            'Full-Kelly peaks around ~2.25x for EMA 12/26 and shifts to ~2.75x–3.0x for faster EMA 5/13 signals.',
+            'Models OKX Maker (0.02%), Taker (0.05%), 0.10% friction slippage, and 10.95%–20% annualized funding rates.',
+            'Enforces .shift(1) anti-lookahead execution and daily liquidation protection via clip(lower=-1.0).'
+          ]
+        },
+        codeSnippet: `def run_strategy(sig, leverage, fee_rate, annual_funding):
+    pos = sig * leverage
+    turnover = pos.diff().abs().fillna(0.0)
+    funding = np.where(sig > 0, max(0.0, leverage - 1.0) * (annual_funding / 365.0), 0.0)
+    r = (pos * df["market_ret"] - turnover * fee_rate - funding).clip(lower=-1.0)
+    return r, (1 + r).cumprod()`
+      },
+      {
         id: 'btc-sma-backtest',
         category: 'quant',
         badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
@@ -621,6 +643,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     // Render Project Cards
     function renderProjects(filter = 'all') {
       currentFilter = filter;
+      const t = i18n[currentLang];
       grid.innerHTML = '';
       const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
       
@@ -633,15 +656,20 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
             <span class="px-2.5 py-1 rounded-full text-[11px] font-medium border ${p.badgeColor}">
               ${loc.categoryLabel}
             </span>
-            <svg class="w-4 h-4 text-slate-500 group-hover:text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/>
-            </svg>
+            <span class="text-xs text-slate-500 group-hover:text-sky-400 transition-colors flex items-center gap-1">
+              ${t.cardInspect}
+              <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
           </div>
-          <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors leading-snug">${loc.title}</h3>
-          <p class="text-xs font-mono text-slate-500 mt-1 mb-3">${loc.subtitle}</p>
-          <p class="text-sm text-slate-400 leading-relaxed flex-grow">${loc.summary}</p>
-          <div class="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-white/[0.06]">
-            ${p.tags.map(tag => `<span class="px-2.5 py-0.5 rounded-md text-[11px] bg-white/[0.04] text-slate-300 font-mono">${tag}</span>`).join('')}
+          <h3 class="text-xl font-semibold text-white group-hover:text-sky-300 transition-colors leading-snug">
+            ${loc.title}
+          </h3>
+          <p class="mt-1 text-xs font-mono text-slate-400">${loc.subtitle}</p>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed flex-grow">
+            ${loc.summary}
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
+            ${p.tags.map(tag => `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.04] border border-white/10 text-slate-300">${tag}</span>`).join('')}
           </div>
         `;
         card.addEventListener('click', () => openModal(p));
@@ -649,44 +677,44 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       });
     }
 
-    // Render Modal Content
+    // Modal Helpers
     function renderModalContent(p) {
-      const loc = p[currentLang];
       const t = i18n[currentLang];
+      const loc = p[currentLang];
+      const repoLink = p.repoUrl
+        ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-6 px-4 py-2 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition-colors">${t.modalViewGithub}</a>`
+        : '';
+
       modalContent.innerHTML = `
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium border ${p.badgeColor} mb-4">${loc.categoryLabel}</span>
-        <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">${loc.title}</h3>
-        <p class="text-sm font-mono text-slate-400 mt-1 mb-6">${loc.subtitle}</p>
-        
-        <p class="text-slate-300 leading-relaxed text-sm sm:text-base mb-6">${loc.summary}</p>
-        
-        <div class="mb-6">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">${t.modalHighlights}</h4>
-          <ul class="space-y-2.5">
-            ${loc.highlights.map(item => `
-              <li class="flex items-start gap-2.5 text-sm text-slate-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
-                <span>${item}</span>
-              </li>
-            `).join('')}
-          </ul>
+        <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-medium border ${p.badgeColor} mb-3">
+          ${loc.categoryLabel}
+        </span>
+        <h3 class="text-2xl font-bold text-white leading-snug">${loc.title}</h3>
+        <p class="mt-1 text-sm font-mono text-slate-400">${loc.subtitle}</p>
+        <p class="mt-4 text-sm text-slate-300 leading-relaxed">${loc.summary}</p>
+
+        <h4 class="mt-6 text-xs font-mono uppercase tracking-widest text-sky-400">${t.modalHighlights}</h4>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          ${loc.highlights.map(item => `
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+              <span>${item}</span>
+            </li>
+          `).join('')}
+        </ul>
+
+        <h4 class="mt-6 text-xs font-mono uppercase tracking-widest text-emerald-400">${t.modalSnippet}</h4>
+        <pre class="mt-3 p-4 rounded-xl bg-[#06080D] border border-white/10 overflow-x-auto text-xs font-mono text-slate-200 leading-relaxed"><code>${p.codeSnippet}</code></pre>
+
+        <h4 class="mt-6 text-xs font-mono uppercase tracking-widest text-slate-400">${t.modalStack}</h4>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          ${p.tags.map(tag => `<span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">${tag}</span>`).join('')}
         </div>
 
-        <div class="mb-6">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">${t.modalSnippet}</h4>
-          <pre class="bg-[#06080D] border border-white/10 rounded-xl p-4 overflow-x-auto text-xs font-mono text-sky-300 leading-relaxed"><code>${escapeHtml(p.codeSnippet)}</code></pre>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">${t.modalStack}</h4>
-          <div class="flex flex-wrap gap-2">
-            ${p.tags.map(tag => `<span class="px-3 py-1 rounded-full text-xs bg-white/[0.06] border border-white/10 text-slate-200 font-mono">${tag}</span>`).join('')}
-          </div>
-        </div>
+        ${repoLink}
       `;
     }
 
-    // Open Detail Modal
     function openModal(p) {
       activeModalProject = p;
       renderModalContent(p);
@@ -696,20 +724,12 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     }
 
     function closeModal() {
-      activeModalProject = null;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
     }
 
-    function escapeHtml(text) {
-      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
     // Event Listeners
-    langEnBtn.addEventListener('click', () => applyLanguage('en'));
-    langZhBtn.addEventListener('click', () => applyLanguage('zh'));
-
     closeModalBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
@@ -724,9 +744,12 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
           b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/[0.05] text-slate-300 border border-white/10 hover:bg-white/10';
         });
         btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white text-slate-950';
-        renderProjects(btn.dataset.filter);
+        renderProjects(btn.getAttribute('data-filter'));
       });
     });
+
+    langEnBtn.addEventListener('click', () => applyLanguage('en'));
+    langZhBtn.addEventListener('click', () => applyLanguage('zh'));
 
     // Initialize
     initConfig();
