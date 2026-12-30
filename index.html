@@ -171,6 +171,42 @@
         </a>
       </div>
     </section>
+<!-- ===== 量化策略與實盤對比儀表板 ===== -->
+<section id="strategy-dashboard" class="w-full max-w-7xl mx-auto px-6 py-12">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">策略與實盤對比</h2>
+      <p class="text-sm text-gray-400 mt-1">Strategy vs. Live Performance Dashboard</p>
+    </div>
+    <!-- 實盤 / 回測切換 -->
+    <div class="inline-flex bg-white/5 p-1 rounded-xl border border-white/10 self-start md:self-auto">
+      <button onclick="switchDashMode('live')" id="btn-live" class="px-4 py-1.5 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition">實盤 Live</button>
+      <button onclick="switchDashMode('backtest')" id="btn-backtest" class="px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-black transition">回測 Backtest</button>
+    </div>
+  </div>
+
+  <!-- 4 張策略卡片 -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="dash-cards"></div>
+
+  <!-- KPI 指標列 -->
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5 mb-6" id="dash-kpis"></div>
+
+  <!-- 圖表容器 -->
+  <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-sm font-medium text-gray-300" id="dash-chart-title">累積報酬對比 (%)</span>
+      <div class="flex gap-1.5">
+        <button onclick="switchTimeframe('ALL')" id="tf-ALL" class="px-3 py-1 text-xs rounded-md bg-white text-black font-medium transition">全部</button>
+        <button onclick="switchTimeframe('3Y')" id="tf-3Y" class="px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white transition">3年</button>
+        <button onclick="switchTimeframe('1Y')" id="tf-1Y" class="px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white transition">1年</button>
+      </div>
+    </div>
+    <div class="h-80 w-full">
+      <canvas id="strategyChart"></canvas>
+    </div>
+  </div>
+</section>
+<!-- ===== 儀表板區塊結束 ===== -->
 
     <!-- 3. Interactive Project Showcase -->
     <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06]">
@@ -799,44 +835,47 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
 </body>
 
 
-  <script>
+<script>
+const DASH_LABELS = ['2017', '2020', '2022', '2024', '2025', '2026'];
+
 const DASH_STRATEGIES = [
   {
     id: 'btc-sma',
     name: 'BTC SMA 20/60',
     tag: '趨勢跟隨',
-    live: { equity: '5,004.23', ret: '+0.08%', mdd: '12.4%', cagr: '—', fee: '0.05%', status: '持有多單', series: [0, 0.2, -0.5, 0.1, 0.08] },
-    backtest: { equity: '645,955.82', ret: '+6,359.56%', mdd: '77.85%', cagr: '+57.58%', fee: '0.05%', status: '歷史回測', series: [0, 120, 480, 1850, 6359] },
-    bench: [0, 80, 210, 640, 1782]
+    live: { equity: '5,004.23', ret: '+0.08%', mdd: '12.4%', cagr: '—', fee: '0.05%', status: '持有多單', series: [0, 0.2, -0.5, 0.1, 0.04, 0.08] },
+    backtest: { equity: '645,955.82', ret: '+6,359.56%', mdd: '77.85%', cagr: '+57.58%', fee: '0.05%', status: '歷史回測', series: [0, 120, 480, 1850, 3900, 6359] },
+    bench: [0, 80, 210, 640, 1180, 1782]
   },
   {
     id: 'btc-ema',
     name: 'BTC EMA 12/26',
     tag: '動能策略',
-    live: { equity: '7,027.25', ret: '+40.54%', mdd: '18.2%', cagr: '—', fee: '0.05%', status: '持有空單', series: [0, 8, 15, 28, 40.5] },
-    backtest: { equity: '412,300.00', ret: '+4,023.00%', mdd: '68.10%', cagr: '+49.20%', fee: '0.05%', status: '歷史回測', series: [0, 95, 340, 1420, 4023] },
-    bench: [0, 80, 210, 640, 1782]
+    live: { equity: '7,027.25', ret: '+40.54%', mdd: '18.2%', cagr: '—', fee: '0.05%', status: '持有空單', series: [0, 8, 15, 28, 35, 40.5] },
+    backtest: { equity: '412,300.00', ret: '+4,023.00%', mdd: '68.10%', cagr: '+49.20%', fee: '0.05%', status: '歷史回測', series: [0, 95, 340, 1420, 2650, 4023] },
+    bench: [0, 80, 210, 640, 1180, 1782]
   },
   {
     id: 'spy-sma',
-    name: 'IBKR SPY SMA 20/60',
+    name: 'IBKR SPY SMA',
     tag: '美股 ETF',
-    live: { equity: '5,004.08', ret: '+0.08%', mdd: '4.1%', cagr: '—', fee: '0.01%', status: '空倉等待訊號', series: [0, 0.3, -0.2, 0.05, 0.08] },
-    backtest: { equity: '18,450.20', ret: '+84.50%', mdd: '19.40%', cagr: '+11.20%', fee: '0.01%', status: '歷史回測', series: [0, 14, 28, 52, 84.5] },
-    bench: [0, 12, 24, 49, 78.2]
+    live: { equity: '5,004.08', ret: '+0.08%', mdd: '4.1%', cagr: '—', fee: '0.01%', status: '空倉等待訊號', series: [0, 0.3, -0.2, 0.05, 0.02, 0.08] },
+    backtest: { equity: '18,450.20', ret: '+84.50%', mdd: '19.40%', cagr: '+11.20%', fee: '0.01%', status: '歷史回測', series: [0, 14, 28, 52, 69, 84.5] },
+    bench: [0, 12, 24, 49, 62, 78.2]
   },
   {
     id: 'btc-bh',
     name: 'BTC Buy & Hold',
     tag: '基準對照',
-    live: { equity: '5,000.00', ret: '0.00%', mdd: '0.0%', cagr: '—', fee: '0.00%', status: '基準追蹤', series: [0, 0, 0, 0, 0] },
-    backtest: { equity: '188,200.00', ret: '+1,782.00%', mdd: '83.40%', cagr: '+38.40%', fee: '0.00%', status: '歷史回測', series: [0, 80, 210, 640, 1782] },
-    bench: [0, 80, 210, 640, 1782]
+    live: { equity: '5,000.00', ret: '0.00%', mdd: '0.0%', cagr: '—', fee: '0.00%', status: '基準追蹤', series: [0, 0, 0, 0, 0, 0] },
+    backtest: { equity: '188,200.00', ret: '+1,782.00%', mdd: '83.40%', cagr: '+38.40%', fee: '0.00%', status: '歷史回測', series: [0, 80, 210, 640, 1180, 1782] },
+    bench: [0, 80, 210, 640, 1180, 1782]
   }
 ];
 
 let currentDashMode = 'backtest';
 let currentStrategyIdx = 0;
+let currentTimeframe = 'ALL';
 let dashChart = null;
 
 function renderDash() {
@@ -849,13 +888,13 @@ function renderDash() {
     const d = s[currentDashMode];
     const isSel = i === currentStrategyIdx;
     return `
-      <button onclick="selectStrategy(${i})" class="text-left p-4 rounded-2xl border transition ${isSel ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'}">
-        <div class="flex justify-between items-center mb-2">
-          <span class="font-semibold text-white text-sm">${s.name}</span>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-gray-300">${s.tag}</span>
+      <button onclick="selectStrategy(${i})" class="text-left p-5 rounded-2xl border transition ${isSel ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'}">
+        <div class="flex justify-between items-center gap-2 mb-3">
+          <span class="font-semibold text-white text-base whitespace-nowrap">${s.name}</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-gray-300 whitespace-nowrap">${s.tag}</span>
         </div>
-        <div class="text-xl font-bold text-white">${d.equity} <span class="text-xs font-normal text-gray-400">USD</span></div>
-        <div class="text-xs text-gray-400 mt-1">• ${d.status}</div>
+        <div class="text-2xl font-bold text-white whitespace-nowrap">${d.equity} <span class="text-xs font-normal text-gray-400">USD</span></div>
+        <div class="text-xs text-gray-400 mt-2">• ${d.status}</div>
       </button>
     `;
   }).join('');
@@ -868,15 +907,24 @@ function renderDash() {
     <div><div class="text-xs text-gray-400">交易手續費</div><div class="text-lg font-bold text-white mt-1">${data.fee}</div></div>
   `;
 
+  // 依據選擇的時間範圍裁切圖表資料
+  let sliceCount = DASH_LABELS.length;
+  if (currentTimeframe === '3Y') sliceCount = 3; // 2024–2026
+  if (currentTimeframe === '1Y') sliceCount = 2; // 2025–2026
+
+  const labels = DASH_LABELS.slice(-sliceCount);
+  const strategySeries = data.series.slice(-sliceCount);
+  const benchSeries = active.bench.slice(-sliceCount);
+
   const ctx = document.getElementById('strategyChart').getContext('2d');
   if (dashChart) dashChart.destroy();
   dashChart = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: ['2017', '2020', '2022', '2024', '2026'],
+      labels: labels,
       datasets: [
-        { label: active.name, data: data.series, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, tension: 0.25, fill: true },
-        { label: 'Buy & Hold', data: active.bench, borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [4, 4], tension: 0.25, fill: false }
+        { label: active.name, data: strategySeries, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, tension: 0.25, fill: true },
+        { label: 'Buy & Hold', data: benchSeries, borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [4, 4], tension: 0.25, fill: false }
       ]
     },
     options: {
@@ -898,8 +946,21 @@ function switchDashMode(mode) {
   renderDash();
 }
 
-function selectStrategy(idx) { currentStrategyIdx = idx; renderDash(); }
-function switchTimeframe() { renderDash(); }
+function switchTimeframe(tf) {
+  currentTimeframe = tf;
+  ['ALL', '3Y', '1Y'].forEach(key => {
+    const btn = document.getElementById('tf-' + key);
+    btn.className = key === tf
+      ? 'px-3 py-1 text-xs rounded-md bg-white text-black font-medium transition'
+      : 'px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white transition';
+  });
+  renderDash();
+}
+
+function selectStrategy(idx) {
+  currentStrategyIdx = idx;
+  renderDash();
+}
 
 document.addEventListener('DOMContentLoaded', renderDash);
 </script>
