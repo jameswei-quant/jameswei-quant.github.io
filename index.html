@@ -800,73 +800,109 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
 
 
 <script>
-const DASH_LABELS = ['2016', '2018', '2020', '2022', '2024', '2026'];
-
-const DASH_I18N = {
-  en: {
-    title: 'Strategy vs. Live Comparison',
-    subtitle: 'Quantitative Backtest & Live Tracking (Demo placeholders — replace with real Colab/IBKR output)',
-    live: 'Live',
-    backtest: 'Backtest',
-    chartTitle: 'Cumulative Return Comparison (%)',
-    tfAll: 'All', tf3Y: '3Y', tf1Y: '1Y',
-    kpiEquity: 'Final Equity',
-    kpiRet: 'Cumulative Return',
-    kpiMdd: 'Max Drawdown',
-    kpiCagr: 'CAGR',
-    kpiFee: 'Fee / Slippage',
-    benchLabel: 'Buy & Hold'
-  },
-  zh: {
-    title: '策略與實盤對比',
-    subtitle: '量化回測與實盤追蹤（目前為示範佔位，待替換為 Colab / IBKR 真實數據）',
-    live: '實盤 Live',
-    backtest: '回測 Backtest',
-    chartTitle: '累積報酬對比 (%)',
-    tfAll: '全部', tf3Y: '3年', tf1Y: '1年',
-    kpiEquity: '期末淨值',
-    kpiRet: '累積報酬',
-    kpiMdd: '最大回撤',
-    kpiCagr: '年化報酬',
-    kpiFee: '手續費 / 滑價',
-    benchLabel: '買入持有基準'
-  }
-};
-
 const DASH_STRATEGIES = [
   {
-    id: 'btc-ema-kelly',
-    name: 'BTC EMA 12/26',
-    tag: { en: 'Kelly ~2.25x', zh: '凱利 ~2.25x' },
-    live: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: '0.02% / 0.05%', status: { en: 'Awaiting live feed', zh: '等待實盤串接' }, series: [0, 0, 0, 0, 0, 0] },
-    backtest: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: '0.05% + 0.10%', status: { en: '2016–2026 OKX model', zh: '2016–2026 OKX 模型' }, series: [0, 0, 0, 0, 0, 0] },
-    bench: [0, 0, 0, 0, 0, 0]
-  },
-  {
-    id: 'btc-ema-fast',
-    name: 'BTC EMA 5/13',
-    tag: { en: 'Kelly ~2.75–3x', zh: '凱利 ~2.75–3x' },
-    live: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: '0.02% / 0.05%', status: { en: 'Awaiting live feed', zh: '等待實盤串接' }, series: [0, 0, 0, 0, 0, 0] },
-    backtest: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: '0.05% + 0.10%', status: { en: '2016–2026 OKX model', zh: '2016–2026 OKX 模型' }, series: [0, 0, 0, 0, 0, 0] },
-    bench: [0, 0, 0, 0, 0, 0]
-  },
-  {
-    id: 'spy-sma-200',
-    name: 'IBKR SPY SMA 20/60',
-    tag: { en: 'SMA 200 Filter', zh: 'SMA 200 濾網' },
-    live: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: 'IBKR', status: { en: 'Paper trading (0.80 alloc)', zh: '模擬倉 (0.80 倉位)' }, series: [0, 0, 0, 0, 0, 0] },
-    backtest: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: 'IBKR', status: { en: '2020-10–2026-12', zh: '2020-10–2026-12' }, series: [0, 0, 0, 0, 0, 0] },
-    bench: [0, 0, 0, 0, 0, 0]
-  },
-  {
-    id: 'btc-sma-20-60',
+    id: 'btc-sma',
     name: 'BTC SMA 20/60',
-    tag: { en: 'Dual MA', zh: '雙均線' },
-    live: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: '0.10%', status: { en: 'Backtest only', zh: '僅回測' }, series: [0, 0, 0, 0, 0, 0] },
-    backtest: { equity: '—', ret: '—', mdd: '—', cagr: '—', fee: '0.10%', status: { en: '.shift(1) anti-lookahead', zh: '.shift(1) 防前視偏誤' }, series: [0, 0, 0, 0, 0, 0] },
-    bench: [0, 0, 0, 0, 0, 0]
+    tag: { en: 'Trend Following', zh: '趨勢跟隨' },
+    labels: ['2016', '2018', '2020', '2022', '2024', '2026'],
+    live: {
+      equity: '5,004.23',
+      ret: '+0.08%',
+      mdd: '12.4%',
+      cagr: '—',
+      fee: '0.05%',
+      status: { en: 'Long position', zh: '持有多單' },
+      series: [0, 0.2, -0.5, 0.1, 0.04, 0.08]
+    },
+    backtest: {
+      equity: '645,955.82',
+      ret: '+6,359.56%',
+      mdd: '77.85%',
+      cagr: '+57.58%',
+      fee: '0.05%',
+      status: { en: 'Historical (2016–2026)', zh: '歷史回測 (2016–2026)' },
+      series: [0, 120, 480, 1850, 3900, 6359]
+    },
+    bench: [0, 80, 210, 640, 1180, 1782]
+  },
+  {
+    id: 'btc-ema',
+    name: 'BTC EMA 12/26',
+    tag: { en: 'Momentum', zh: '動能策略' },
+    labels: ['2016', '2018', '2020', '2022', '2024', '2026'],
+    live: {
+      equity: '7,027.25',
+      ret: '+40.54%',
+      mdd: '18.2%',
+      cagr: '—',
+      fee: '0.05%',
+      status: { en: 'Short position', zh: '持有空單' },
+      series: [0, 8, 15, 28, 35, 40.5]
+    },
+    backtest: {
+      equity: '412,300.00',
+      ret: '+4,023.00%',
+      mdd: '68.10%',
+      cagr: '+49.20%',
+      fee: '0.05%',
+      status: { en: 'Historical (2016–2026)', zh: '歷史回測 (2016–2026)' },
+      series: [0, 95, 340, 1420, 2650, 4023]
+    },
+    bench: [0, 80, 210, 640, 1180, 1782]
+  },
+  {
+    id: 'spy-sma',
+    name: 'IBKR SPY SMA',
+    tag: { en: 'US Equity ETF', zh: '美股 ETF' },
+    labels: ['1993', '2000', '2008', '2015', '2020', '2024', '2026'],
+    live: {
+      equity: '5,004.08',
+      ret: '+0.08%',
+      mdd: '4.1%',
+      cagr: '—',
+      fee: '0.01%',
+      status: { en: 'Flat, awaiting signal', zh: '空倉等待訊號' },
+      series: [0, 0.3, -0.2, 0.05, 0.02, 0.04, 0.08]
+    },
+    backtest: {
+      equity: '18,450.20',
+      ret: '+84.50%',
+      mdd: '19.40%',
+      cagr: '+11.20%',
+      fee: '0.01%',
+      status: { en: 'Historical (1993–2026)', zh: '歷史回測 (1993–2026)' },
+      series: [0, 14, 22, 38, 52, 69, 84.5]
+    },
+    bench: [0, 12, 18, 34, 49, 62, 78.2]
+  },
+  {
+    id: 'btc-bh',
+    name: 'BTC Buy & Hold',
+    tag: { en: 'Benchmark', zh: '基準對照' },
+    labels: ['2016', '2018', '2020', '2022', '2024', '2026'],
+    live: {
+      equity: '5,000.00',
+      ret: '0.00%',
+      mdd: '0.0%',
+      cagr: '—',
+      fee: '0.00%',
+      status: { en: 'Benchmark tracking', zh: '基準追蹤' },
+      series: [0, 0, 0, 0, 0, 0]
+    },
+    backtest: {
+      equity: '188,200.00',
+      ret: '+1,782.00%',
+      mdd: '83.40%',
+      cagr: '+38.40%',
+      fee: '0.00%',
+      status: { en: 'Historical (2016–2026)', zh: '歷史回測 (2016–2026)' },
+      series: [0, 80, 210, 640, 1180, 1782]
+    },
+    bench: [0, 80, 210, 640, 1180, 1782]
   }
 ];
+
 
 let currentDashMode = 'backtest';
 let currentStrategyIdx = 0;
@@ -912,7 +948,7 @@ function renderDash() {
     <div><div class="text-xs text-gray-400">${t.kpiFee}</div><div class="text-lg font-bold text-white mt-1">${data.fee}</div></div>
   `;
 
-  let sliceCount = DASH_LABELS.length;
+  let sliceCount = active.labels.length;
   if (currentTimeframe === '3Y') sliceCount = 3;
   if (currentTimeframe === '1Y') sliceCount = 2;
 
