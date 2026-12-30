@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSW.Lab | 量化交易策略與實盤回測儀表板</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#111114',
+            surfaceHover: '#16161B',
+            borderSubtle: 'rgba(255, 255, 255, 0.08)',
+            borderActive: 'rgba(255, 255, 255, 0.85)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0A0A0C;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Crisp tabular numerals for financial alignment */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle grid backdrop inspired by relia.ai */
+    .bg-subtle-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Strategy card transitions */
+    .strategy-card {
+      background-color: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .strategy-card:hover {
+      background-color: #16161B;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .strategy-card.active {
+      background-color: #141418;
+      border: 1.5px solid #F4F4F5;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 16px 36px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-blue-200 min-h-screen flex flex-col">
+
+  <!-- Subtle background grid -->
+  <div class="fixed inset-0 bg-subtle-grid pointer-events-none z-0"></div>
+
+  <!-- 1. Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#0A0A0C]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#dashboard" class="flex items-center gap-2.5 shrink-0 group">
+        <span id="brand-logo" class="w-8 h-8 rounded-lg bg-white text-[#0A0A0C] flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
+          T
+        </span>
+        <span id="brand-name" class="font-semibold text-base tracking-tight text-white">
+          TSW<span class="text-zinc-400">.Lab</span>
+        </span>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#dashboard" data-i18n="navDashboard" class="text-white transition-colors">儀表板</a>
+        <a href="#strategies" data-i18n="navStrategies" class="hover:text-white transition-colors">策略</a>
+        <a href="#chart-section" data-i18n="navBacktest" class="hover:text-white transition-colors">回測</a>
+        <a href="#comparison" data-i18n="navLive" class="hover:text-white transition-colors">實盤</a>
+      </nav>
+
+      <!-- Right Controls: Demo Badge + ZH/EN Pill Toggle -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span data-i18n="demoBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">
+          示範數據
+        </span>
+        <div class="flex items-center p-0.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium" role="group" aria-label="Language toggle">
+          <button id="lang-zh" type="button" class="px-2.5 py-1 rounded-full transition-all bg-white text-[#0A0A0C] shadow-sm">
+            繁中
+          </button>
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-full transition-all text-zinc-400 hover:text-white">
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="dashboard" class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- 2. Strategy Selector Cards Row (4 cards) -->
+    <section id="strategies" aria-label="Strategy Selector">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="strategy-cards-grid">
+        <!-- Cards injected dynamically -->
+      </div>
+    </section>
+
+    <!-- 3. Live vs. Backtest Segmented Switcher -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+      <div class="inline-flex p-1 rounded-xl bg-[#111114] border border-white/[0.08] w-full sm:w-auto" role="tablist" aria-label="Mode Switcher">
+        <button id="mode-live" type="button" data-i18n="modeLive" role="tab" aria-selected="false"
+          class="flex-1 sm:flex-none px-7 py-2 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-white">
+          實盤
+        </button>
+        <button id="mode-backtest" type="button" data-i18n="modeBacktest" role="tab" aria-selected="true"
+          class="flex-1 sm:flex-none px-7 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-[#0A0A0C] shadow-sm">
+          回測
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5 text-xs text-zinc-400">
+        <span data-i18n="demoBadge" class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">
+          示範數據
+        </span>
+        <span id="active-venue-tag" class="px-3 py-1.5 rounded-lg bg-[#111114] border border-white/[0.08] font-mono text-zinc-300">
+          OKX · BTC · 1D
+        </span>
+      </div>
+    </section>
+
+    <!-- 4. Status Notice Banner -->
+    <section id="status-banner" class="rounded-xl bg-[#111114] border border-white/[0.08] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8">
+      <div class="shrink-0">
+        <p id="banner-title" class="text-sm font-semibold text-white">歷史回測 + 持續追蹤</p>
+        <p id="banner-date-range" class="text-xs text-zinc-400 tabular-nums mt-0.5">2021-01-01 — 2026-12-30 UTC</p>
+      </div>
+      <div class="text-xs text-zinc-400 leading-relaxed">
+        <p id="banner-subtitle" class="text-zinc-200 font-medium mb-0.5">量化回測引擎輸出結果（含交易手續費模型）</p>
+        <p id="banner-desc">目前顯示歷史回測模擬淨值與基準對比，所有數據均為示範數據，您可於程式碼頂部替換為真實 CSV/JSON 回測紀錄。</p>
+      </div>
+    </section>
+
+    <!-- 5. KPI Summary Strip (5 Columns) -->
+    <section class="rounded-xl bg-[#111114] border border-white/[0.08] overflow-hidden">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06]" id="kpi-strip">
+        <!-- KPI 1: Final Equity -->
+        <div class="p-5">
+          <p data-i18n="kpiFinalEquity" class="text-xs text-zinc-400 font-medium mb-2">期末淨值</p>
+          <p class="text-xl sm:text-2xl font-bold text-white tabular-nums tracking-tight">
+            <span id="kpi-equity-val">0.00</span>
+            <span id="kpi-equity-unit" class="text-xs font-normal text-zinc-500 ml-1">USDT</span>
+          </p>
+        </div>
+        <!-- KPI 2: Cumulative Return -->
+        <div class="p-5">
+          <p data-i18n="kpiTotalReturn" class="text-xs text-zinc-400 font-medium mb-2">累積報酬</p>
+          <p id="kpi-return-val" class="text-xl sm:text-2xl font-bold text-emerald-400 tabular-nums tracking-tight">+0.00%</p>
+        </div>
+        <!-- KPI 3: Max Drawdown -->
+        <div class="p-5">
+          <p data-i18n="kpiMaxDrawdown" class="text-xs text-zinc-400 font-medium mb-2">最大回撤</p>
+          <p id="kpi-mdd-val" class="text-xl sm:text-2xl font-bold text-rose-400 tabular-nums tracking-tight">-0.00%</p>
+        </div>
+        <!-- KPI 4: CAGR -->
+        <div class="p-5">
+          <p data-i18n="kpiCagr" class="text-xs text-zinc-400 font-medium mb-2">年化報酬</p>
+          <p id="kpi-cagr-val" class="text-xl sm:text-2xl font-bold text-emerald-400 tabular-nums tracking-tight">+0.00%</p>
+        </div>
+        <!-- KPI 5: Trading Fee -->
+        <div class="p-5 col-span-2 sm:col-span-1">
+          <p data-i18n="kpiFee" class="text-xs text-zinc-400 font-medium mb-2">交易手續費</p>
+          <p id="kpi-fee-val" class="text-xl sm:text-2xl font-bold text-white tabular-nums tracking-tight">0.10%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Cumulative Return Chart -->
+    <section id="chart-section" class="rounded-xl bg-[#111114] border border-white/[0.08] p-5 sm:p-6 space-y-5">
+      <!-- Chart Top Toolbar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h2 data-i18n="chartTitle" class="text-base sm:text-lg font-semibold text-white tracking-tight">累積報酬</h2>
+          <span id="chart-asset-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-zinc-300 border border-white/10">BTC-USD</span>
+        </div>
+
+        <!-- Performance / Underlying Price Toggle -->
+        <div class="inline-flex p-1 rounded-lg bg-[#0A0A0C] border border-white/[0.08] self-start sm:self-auto">
+          <button id="chart-mode-perf" type="button" data-i18n="chartModePerf"
+            class="px-4 py-1.5 rounded-md text-xs font-semibold transition-all bg-white text-[#0A0A0C]">
+            績效
+          </button>
+          <button id="chart-mode-price" type="button" data-i18n="chartModePrice"
+            class="px-4 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white">
+            標的價格
+          </button>
+        </div>
+      </div>
+
+      <!-- Timeframe Pills & Date Info -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/[0.06]">
+        <div id="chart-legend-inline" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium tabular-nums">
+          <!-- Custom legend injected dynamically -->
+        </div>
+
+        <!-- Timeframe Selector -->
+        <div class="flex items-center gap-1.5 self-start sm:self-auto" id="timeframe-group">
+          <button data-tf="ALL" data-i18n="tfAll" class="tf-btn px-3 py-1 rounded-md text-xs font-semibold transition-all bg-white text-[#0A0A0C]">
+            全部
+          </button>
+          <button data-tf="1Y" data-i18n="tf1Y" class="tf-btn px-3 py-1 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-white/[0.06]">
+            1年
+          </button>
+          <button data-tf="3Y" data-i18n="tf3Y" class="tf-btn px-3 py-1 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-white/[0.06]">
+            3年
+          </button>
+          <button data-tf="5Y" data-i18n="tf5Y" class="tf-btn px-3 py-1 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-white/[0.06]">
+            5年
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Chart Container -->
+      <div class="relative w-full h-[320px] sm:h-[380px]">
+        <canvas id="mainChart"></canvas>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500 tabular-nums pt-1">
+        <span id="chart-footer-range">2021-01-01 — 2026-12-30 UTC</span>
+        <span id="chart-footer-capital">初始資金 5,000 USDT · 含手續費估算</span>
+      </div>
+    </section>
+
+    <!-- 7. Strategy Comparison Table -->
+    <section id="comparison" class="rounded-xl bg-[#111114] border border-white/[0.08] overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
+        <h3 data-i18n="tableTitle" class="text-sm font-semibold text-white">策略與基準比較</h3>
+        <span data-i18n="tableSubtitle" class="text-xs text-zinc-500">依據目前所選模式（實盤 / 回測）更新</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-white/[0.06] text-[11px] font-medium text-zinc-400 uppercase tracking-wider bg-white/[0.015]">
+              <th data-i18n="thStrategy" class="py-3.5 px-5">策略 / 基準</th>
+              <th data-i18n="thTotalReturn" class="py-3.5 px-5 text-right">總報酬</th>
+              <th data-i18n="thMaxDrawdown" class="py-3.5 px-5 text-right">最大回撤</th>
+              <th data-i18n="thCagr" class="py-3.5 px-5 text-right">年化報酬</th>
+              <th data-i18n="thFinalEquity" class="py-3.5 px-5 text-right">期末淨值</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody" class="divide-y divide-white/[0.05] text-sm tabular-nums">
+            <!-- Rows injected dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-white/[0.08] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <p id="footer-copy">&copy; 2026 TSW.Lab. All rights reserved.</p>
+      <p data-i18n="footerDisclaimer">免責聲明：本頁面目前使用示範數據供介面與策略視覺化展示，非投資建議。</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIG — Easily customize brand name, links, and defaults here
+    // =========================================================================
+    const CONFIG = {
+      brandName: 'TSW.Lab',
+      brandInitial: 'T',
+      year: '2026',
+      defaultLang: 'zh',        // 'zh' | 'en'
+      defaultStrategyId: 'btc-sma-20-60',
+      defaultMode: 'backtest',  // 'live' | 'backtest'
+      defaultChartMode: 'perf', // 'perf' | 'price'
+      defaultTimeframe: 'ALL',  // 'ALL' | '1Y' | '3Y' | '5Y'
+    };
+
+    // =========================================================================
+    // 2. Bilingual Dictionary (Traditional Chinese / English)
+    // =========================================================================
+    const i18n = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        pageTitle: `${CONFIG.brandName} | 量化交易策略與實盤回測儀表板`,
+        navDashboard: '儀表板',
+        navStrategies: '策略',
+        navBacktest: '回測',
+        navLive: '實盤',
+        demoBadge: '示範數據',
+        modeLive: '實盤',
+        modeBacktest: '回測',
+        initialCapitalPrefix: '初始資金',
+        liveNoticeTitle: '實盤模擬追蹤（Paper Trading）',
+        liveNoticeSub: '即時連線券商 / 交易所 API 進行自動化訊號監控與下單記錄',
+        liveNoticeDesc: '以下數值為實盤模擬（Demo Data）示範結果，可隨時替換為您的 IBKR / OKX 即時日誌或 JSON 數據。',
+        btNoticeTitle: '歷史回測 + 基準對比',
+        btNoticeSub: '包含手續費 / 滑價模型並嚴格控制無前視偏誤（No Lookahead Bias）',
+        btNoticeDesc: '以下數值與曲線為歷史回測示範數據（Demo Data），方便您後續直接匯入 Colab / Python 回測結果。',
+        kpiFinalEquity: '期末淨值',
+        kpiTotalReturn: '累積報酬',
+        kpiMaxDrawdown: '最大回撤',
+        kpiCagr: '年化報酬',
+        kpiFee: '交易手續費',
+        chartTitle: '累積報酬',
+        chartModePerf: '績效',
+        chartModePrice: '標的價格',
+        tfAll: '全部',
+        tf1Y: '1年',
+        tf3Y: '3年',
+        tf5Y: '5年',
+        legendStrategy: '策略',
+        legendBh: 'Buy & Hold',
+        legendDca: 'DCA · 每月',
+        legendPrice: '標的價格',
+        tableTitle: '策略與基準比較',
+        tableSubtitle: '依據目前所選模式（實盤 / 回測）更新',
+        thStrategy: '策略 / 基準',
+        thTotalReturn: '總報酬',
+        thMaxDrawdown: '最大回撤',
+        thCagr: '年化報酬',
+        thFinalEquity: '期末淨值',
+        footerDisclaimer: '免責聲明：本頁面目前使用示範數據供介面與策略視覺化展示，非投資建議。',
+        feeIncludedNote: '含手續費估算',
+      },
+      en: {
+        htmlLang: 'en',
+        pageTitle: `${CONFIG.brandName} | Quant Strategy & Live vs Backtest Dashboard`,
+        navDashboard: 'Dashboard',
+        navStrategies: 'Strategies',
+        navBacktest: 'Backtest',
+        navLive: 'Live',
+        demoBadge: 'Demo Data',
+        modeLive: 'Live',
+        modeBacktest: 'Backtest',
+        initialCapitalPrefix: 'Initial',
+        liveNoticeTitle: 'Live Paper-Trading Tracking',
+        liveNoticeSub: 'Automated signal monitoring & order execution status via API',
+        liveNoticeDesc: 'Displayed metrics use simulated Demo Data. Replace the STRATEGIES object in the script with your real IBKR/OKX JSON feeds.',
+        btNoticeTitle: 'Historical Backtest + Benchmark',
+        btNoticeSub: 'Includes trading fee modeling and strict lookahead-bias prevention',
+        btNoticeDesc: 'Displayed curves use Demo Data. Swap in your real Python/Colab backtest CSV/JSON series anytime.',
+        kpiFinalEquity: 'Final Equity',
+        kpiTotalReturn: 'Cumulative Return',
+        kpiMaxDrawdown: 'Max Drawdown',
+        kpiCagr: 'CAGR',
+        kpiFee: 'Trading Fee',
+        chartTitle: 'Cumulative Return',
+        chartModePerf: 'Performance',
+        chartModePrice: 'Underlying Price',
+        tfAll: 'ALL',
+        tf1Y: '1Y',
+        tf3Y: '3Y',
+        tf5Y: '5Y',
+        legendStrategy: 'Strategy',
+        legendBh: 'Buy & Hold',
+        legendDca: 'DCA · Monthly',
+        legendPrice: 'Underlying Price',
+        tableTitle: 'Strategy Comparison',
+        tableSubtitle: 'Updates dynamically with Live / Backtest mode',
+        thStrategy: 'Strategy / Benchmark',
+        thTotalReturn: 'Total Return',
+        thMaxDrawdown: 'Max Drawdown',
+        thCagr: 'CAGR',
+        thFinalEquity: 'Final Equity',
+        footerDisclaimer: 'Disclaimer: Demo data is used for visualization purposes only. Not financial advice.',
+        feeIncludedNote: 'Fees modeled',
+      }
+    };
+
+    // =========================================================================
+    // 3. STRATEGIES Data (Replace with real CSV/JSON arrays later)
+    // =========================================================================
+    function generateDates(months = 72) {
+      const dates = [];
+      const start = new Date(2021, 0, 1);
+      for (let i = 0; i < months; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth() + i, 1);
+        dates.push(d.toISOString().slice(0, 10));
+      }
+      return dates;
+    }
+
+    // Deterministic pseudo-random series generator for smooth, realistic demo curves
+    function buildCurve(points, targetEndPct, volatility, seed, waveFreq = 0.35) {
+      const out = [0];
+      let val = 0;
+      const stepDrift = targetEndPct / (points - 1);
+      for (let i = 1; i < points; i++) {
+        const s = Math.sin(i * 1.15 + seed) * 0.6 + Math.cos(i * waveFreq + seed * 1.7) * 0.4;
+        val += stepDrift + s * volatility;
+        if (i === points - 1) val = targetEndPct;
+        out.push(Number(val.toFixed(2)));
+      }
+      return out;
+    }
+
+    function buildPriceCurve(points, startPrice, endPrice, volatility, seed) {
+      const out = [startPrice];
+      let price = startPrice;
+      const ratio = Math.pow(endPrice / startPrice, 1 / (points - 1));
+      for (let i = 1; i < points; i++) {
+        const s = Math.sin(i * 0.9 + seed) * 0.55 + Math.cos(i * 0.3 + seed * 2.1) * 0.45;
+        price = price * ratio * (1 + s * volatility);
+        if (i === points - 1) price = endPrice;
+        out.push(Number(price.toFixed(2)));
+      }
+      return out;
+    }
+
+    const DATES_ALL = generateDates(72); // 2021-01 to 2026-12 (6 years monthly)
+    const DATES_LIVE = Array.from({ length: 24 }, (_, i) => {
+      const d = new Date(2026, 11, 7 + i);
+      return d.toISOString().slice(0, 10);
+    });
+
+    const STRATEGIES = [
+      {
+        id: 'btc-sma-20-60',
+        symbol: 'BTC',
+        assetLabel: 'BTC-USD',
+        venue: 'OKX',
+        currency: 'USDT',
+        modeTagZh: '現貨 · 做多 · 複利',
+        modeTagEn: 'Spot · Long-Flat',
+        nameZh: 'BTC SMA 20/60',
+        nameEn: 'BTC SMA 20/60',
+        statusDot: 'bg-emerald-400',
+        statusZh: '持有多單',
+        statusEn: 'Long',
+        initialCapital: 5000,
+        feePct: '0.10%',
+        live: {
+          equity: 5182.40,
+          totalReturn: 3.65,
+          maxDrawdown: -4.12,
+          cagr: 58.40,
+          strategySeries: buildCurve(24, 3.65, 1.1, 1.2),
+          bhSeries: buildCurve(24, 1.90, 1.4, 2.3),
+          dcaSeries: buildCurve(24, 1.45, 0.7, 3.1),
+          priceSeries: buildPriceCurve(24, 92400, 94155, 0.018, 1.1),
+        },
+        backtest: {
+          equity: 24840.50,
+          totalReturn: 396.81,
+          maxDrawdown: -28.45,
+          cagr: 30.65,
+          strategySeries: buildCurve(72, 396.81, 12, 1.5),
+          bhSeries: buildCurve(72, 224.10, 15, 2.2),
+          dcaSeries: buildCurve(72, 142.30, 8, 3.4),
+          priceSeries: buildPriceCurve(72, 29000, 94155, 0.055, 1.2),
+        }
+      },
+      {
+        id: 'btc-ema-12-26',
+        symbol: 'BTC',
+        assetLabel: 'BTC-USDT-PERP',
+        venue: 'OKX',
+        currency: 'USDT',
+        modeTagZh: '永續 · 多空 · 複利',
+        modeTagEn: 'Perp · Long-Short',
+        nameZh: 'BTC EMA 12/26',
+        nameEn: 'BTC EMA 12/26',
+        statusDot: 'bg-amber-400',
+        statusZh: '空倉，等待訊號',
+        statusEn: 'Flat, Waiting',
+        initialCapital: 5000,
+        feePct: '0.05%',
+        live: {
+          equity: 6412.80,
+          totalReturn: 28.26,
+          maxDrawdown: -6.80,
+          cagr: 142.10,
+          strategySeries: buildCurve(24, 28.26, 2.1, 4.1),
+          bhSeries: buildCurve(24, 1.90, 1.4, 2.3),
+          dcaSeries: buildCurve(24, 1.45, 0.7, 3.1),
+          priceSeries: buildPriceCurve(24, 92400, 94155, 0.018, 1.1),
+        },
+        backtest: {
+          equity: 41290.15,
+          totalReturn: 725.80,
+          maxDrawdown: -34.20,
+          cagr: 42.18,
+          strategySeries: buildCurve(72, 725.80, 19, 4.8),
+          bhSeries: buildCurve(72, 224.10, 15, 2.2),
+          dcaSeries: buildCurve(72, 142.30, 8, 3.4),
+          priceSeries: buildPriceCurve(72, 29000, 94155, 0.055, 1.2),
+        }
+      },
+      {
+        id: 'ibkr-spy-bot',
+        symbol: 'SPY',
+        assetLabel: 'SPY · NYSE',
+        venue: 'IBKR',
+        currency: 'USD',
+        modeTagZh: '美股 · SMA 20/60 + 200',
+        modeTagEn: 'US Equity · 200 Filter',
+        nameZh: 'IBKR SPY Bot',
+        nameEn: 'IBKR SPY Bot',
+        statusDot: 'bg-sky-400',
+        statusZh: '持有 80% 倉位',
+        statusEn: '80% Allocated',
+        initialCapital: 10000,
+        feePct: '0.02%',
+        live: {
+          equity: 10645.20,
+          totalReturn: 6.45,
+          maxDrawdown: -1.85,
+          cagr: 24.80,
+          strategySeries: buildCurve(24, 6.45, 0.8, 6.2),
+          bhSeries: buildCurve(24, 4.90, 0.9, 5.1),
+          dcaSeries: buildCurve(24, 3.10, 0.5, 7.0),
+          priceSeries: buildPriceCurve(24, 582, 608.4, 0.008, 6.1),
+        },
+        backtest: {
+          equity: 18420.60,
+          totalReturn: 84.21,
+          maxDrawdown: -11.40,
+          cagr: 10.72,
+          strategySeries: buildCurve(72, 84.21, 3.2, 6.3),
+          bhSeries: buildCurve(72, 63.80, 4.1, 5.2),
+          dcaSeries: buildCurve(72, 41.20, 2.4, 7.4),
+          priceSeries: buildPriceCurve(72, 371, 608.4, 0.022, 6.0),
+        }
+      },
+      {
+        id: 'btc-buy-hold',
+        symbol: 'BTC',
+        assetLabel: 'BTC-USD',
+        venue: 'Benchmark',
+        currency: 'USDT',
+        modeTagZh: '基準 · 被動持倉',
+        modeTagEn: 'Benchmark · Passive',
+        nameZh: 'BTC Buy & Hold',
+        nameEn: 'BTC Buy & Hold',
+        statusDot: 'bg-zinc-400',
+        statusZh: '基準持倉',
+        statusEn: 'Benchmark',
+        initialCapital: 5000,
+        feePct: '0.10%',
+        live: {
+          equity: 5095.00,
+          totalReturn: 1.90,
+          maxDrawdown: -5.40,
+          cagr: 28.50,
+          strategySeries: buildCurve(24, 1.90, 1.4, 2.3),
+          bhSeries: buildCurve(24, 1.90, 1.4, 2.3),
+          dcaSeries: buildCurve(24, 1.45, 0.7, 3.1),
+          priceSeries: buildPriceCurve(24, 92400, 94155, 0.018, 1.1),
+        },
+        backtest: {
+          equity: 16205.00,
+          totalReturn: 224.10,
+          maxDrawdown: -76.50,
+          cagr: 21.68,
+          strategySeries: buildCurve(72, 224.10, 15, 2.2),
+          bhSeries: buildCurve(72, 224.10, 15, 2.2),
+          dcaSeries: buildCurve(72, 142.30, 8, 3.4),
+          priceSeries: buildPriceCurve(72, 29000, 94155, 0.055, 1.2),
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 4. App State & Rendering Engine
+    // =========================================================================
+    let state = {
+      lang: CONFIG.defaultLang,
+      strategyId: CONFIG.defaultStrategyId,
+      mode: CONFIG.defaultMode,
+      chartMode: CONFIG.defaultChartMode,
+      timeframe: CONFIG.defaultTimeframe,
+    };
+
+    let chartInstance = null;
+
+    function fmtNum(val, decimals = 2) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function fmtPct(val) {
+      const sign = val > 0 ? '+' : '';
+      return `${sign}${val.toFixed(2)}%`;
+    }
+
+    function getActiveStrategy() {
+      return STRATEGIES.find(s => s.id === state.strategyId) || STRATEGIES[0];
+    }
+
+    function getSliceCount(totalLen) {
+      if (state.mode === 'live') return totalLen;
+      switch (state.timeframe) {
+        case '1Y': return Math.min(12, totalLen);
+        case '3Y': return Math.min(36, totalLen);
+        case '5Y': return Math.min(60, totalLen);
+        default: return totalLen;
+      }
+    }
+
+    // Apply language strings across the UI
+    function applyI18n() {
+      const t = i18n[state.lang];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      const zhBtn = document.getElementById('lang-zh');
+      const enBtn = document.getElementById('lang-en');
+      if (state.lang === 'zh') {
+        zhBtn.className = 'px-2.5 py-1 rounded-full transition-all bg-white text-[#0A0A0C] shadow-sm';
+        enBtn.className = 'px-2.5 py-1 rounded-full transition-all text-zinc-400 hover:text-white';
+      } else {
+        enBtn.className = 'px-2.5 py-1 rounded-full transition-all bg-white text-[#0A0A0C] shadow-sm';
+        zhBtn.className = 'px-2.5 py-1 rounded-full transition-all text-zinc-400 hover:text-white';
+      }
+    }
+
+    // Render top 4 Strategy Selector Cards
+    function renderStrategyCards() {
+      const grid = document.getElementById('strategy-cards-grid');
+      const t = i18n[state.lang];
+      grid.innerHTML = '';
+
+      STRATEGIES.forEach(s => {
+        const isActive = s.id === state.strategyId;
+        const data = s[state.mode];
+        const name = state.lang === 'zh' ? s.nameZh : s.nameEn;
+        const modeTag = state.lang === 'zh' ? s.modeTagZh : s.modeTagEn;
+        const status = state.lang === 'zh' ? s.statusZh : s.statusEn;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `strategy-card rounded-xl p-5 text-left w-full flex flex-col justify-between gap-4 cursor-pointer ${isActive ? 'active' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white">
+                ${s.symbol === 'SPY' ? 'S' : '₿'}
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-white leading-tight">${name}</p>
+                <p class="text-[11px] text-zinc-400 mt-0.5">${modeTag}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.06] text-zinc-300 border border-white/10 shrink-0">
+              ${s.venue}
+            </span>
+          </div>
+
+          <div class="w-full">
+            <p class="text-[11px] text-zinc-500 mb-0.5">${state.mode === 'live' ? t.modeLive : t.modeBacktest} · ${t.kpiFinalEquity}</p>
+            <p class="text-2xl font-bold text-white tabular-nums tracking-tight">
+              ${fmtNum(data.equity)}
+              <span class="text-xs font-normal text-zinc-400 ml-0.5">${s.currency}</span>
+            </p>
+            <p class="text-[11px] text-zinc-500 tabular-nums mt-1">
+              ${t.initialCapitalPrefix} ${fmtNum(s.initialCapital, 0)} ${s.currency}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-3 border-t border-white/[0.06] w-full">
+            <span class="w-2 h-2 rounded-full ${s.statusDot}"></span>
+            <span class="text-xs text-zinc-300 font-medium">${status}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          state.strategyId = s.id;
+          renderAll();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Update Mode Toggle, Status Banner, and KPI Strip
+    function renderControlsAndKpis() {
+      const s = getActiveStrategy();
+      const data = s[state.mode];
+      const t = i18n[state.lang];
+
+      // Live / Backtest toggle buttons
+      const liveBtn = document.getElementById('mode-live');
+      const btBtn = document.getElementById('mode-backtest');
+      if (state.mode === 'live') {
+        liveBtn.className = 'flex-1 sm:flex-none px-7 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-[#0A0A0C] shadow-sm';
+        btBtn.className = 'flex-1 sm:flex-none px-7 py-2 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-white';
+        document.getElementById('banner-title').textContent = t.liveNoticeTitle;
+        document.getElementById('banner-date-range').textContent = `${DATES_LIVE[0]} — ${DATES_LIVE[DATES_LIVE.length - 1]} UTC`;
+        document.getElementById('banner-subtitle').textContent = t.liveNoticeSub;
+        document.getElementById('banner-desc').textContent = t.liveNoticeDesc;
+      } else {
+        btBtn.className = 'flex-1 sm:flex-none px-7 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-[#0A0A0C] shadow-sm';
+        liveBtn.className = 'flex-1 sm:flex-none px-7 py-2 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-white';
+        document.getElementById('banner-title').textContent = t.btNoticeTitle;
+        document.getElementById('banner-date-range').textContent = `${DATES_ALL[0]} — ${DATES_ALL[DATES_ALL.length - 1]} UTC`;
+        document.getElementById('banner-subtitle').textContent = t.btNoticeSub;
+        document.getElementById('banner-desc').textContent = t.btNoticeDesc;
+      }
+
+      document.getElementById('active-venue-tag').textContent = `${s.venue} · ${s.symbol} · ${state.mode === 'live' ? 'LIVE' : '1D'}`;
+      document.getElementById('chart-asset-badge').textContent = s.assetLabel;
+
+      // Chart Mode toggle buttons
+      const perfBtn = document.getElementById('chart-mode-perf');
+      const priceBtn = document.getElementById('chart-mode-price');
+      if (state.chartMode === 'perf') {
+        perfBtn.className = 'px-4 py-1.5 rounded-md text-xs font-semibold transition-all bg-white text-[#0A0A0C]';
+        priceBtn.className = 'px-4 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+      } else {
+        priceBtn.className = 'px-4 py-1.5 rounded-md text-xs font-semibold transition-all bg-white text-[#0A0A0C]';
+        perfBtn.className = 'px-4 py-1.5 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+      }
+
+      // Timeframe buttons
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        if (btn.dataset.tf === state.timeframe) {
+          btn.className = 'tf-btn px-3 py-1 rounded-md text-xs font-semibold transition-all bg-white text-[#0A0A0C]';
+        } else {
+          btn.className = 'tf-btn px-3 py-1 rounded-md text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-white/[0.06]';
+        }
+      });
+
+      // KPI Strip Values
+      document.getElementById('kpi-equity-val').textContent = fmtNum(data.equity);
+      document.getElementById('kpi-equity-unit').textContent = s.currency;
+
+      const retEl = document.getElementById('kpi-return-val');
+      retEl.textContent = fmtPct(data.totalReturn);
+      retEl.className = `text-xl sm:text-2xl font-bold tabular-nums tracking-tight ${data.totalReturn >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      document.getElementById('kpi-mdd-val').textContent = fmtPct(data.maxDrawdown);
+
+      const cagrEl = document.getElementById('kpi-cagr-val');
+      cagrEl.textContent = fmtPct(data.cagr);
+      cagrEl.className = `text-xl sm:text-2xl font-bold tabular-nums tracking-tight ${data.cagr >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      document.getElementById('kpi-fee-val').textContent = s.feePct;
+      document.getElementById('chart-footer-capital').textContent = `${t.initialCapitalPrefix} ${fmtNum(s.initialCapital, 0)} ${s.currency} · ${t.feeIncludedNote}`;
+    }
+
+    // Render Chart.js Cumulative Return / Underlying Price Chart
+    function renderChart() {
+      const s = getActiveStrategy();
+      const data = s[state.mode];
+      const t = i18n[state.lang];
+
+      const fullDates = state.mode === 'live' ? DATES_LIVE : DATES_ALL;
+      const count = getSliceCount(fullDates.length);
+      const startIdx = fullDates.length - count;
+      const labels = fullDates.slice(startIdx);
+
+      // Rebase percentage curves relative to the sliced start index
+      const rebasePct = (arr) => {
+        const sliced = arr.slice(startIdx);
+        const base = sliced[0];
+        return sliced.map(v => Number((((1 + v / 100) / (1 + base / 100) - 1) * 100).toFixed(2)));
+      };
+
+      const legendEl = document.getElementById('chart-legend-inline');
+      let datasets = [];
+
+      if (state.chartMode === 'perf') {
+        const stratData = rebasePct(data.strategySeries);
+        const bhData = rebasePct(data.bhSeries);
+        const dcaData = rebasePct(data.dcaSeries);
+
+        const lastStrat = stratData[stratData.length - 1];
+        const lastBh = bhData[bhData.length - 1];
+        const lastDca = dcaData[dcaData.length - 1];
+
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 text-zinc-200">
+            <span class="w-3 h-0.5 bg-blue-500 rounded-full"></span>
+            ${t.legendStrategy} <strong class="${lastStrat >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(lastStrat)}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-zinc-300">
+            <span class="w-3 h-0.5 border-t-2 border-dashed border-amber-400"></span>
+            ${t.legendBh} <strong class="text-amber-300">${fmtPct(lastBh)}</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-zinc-400">
+            <span class="w-3 h-0.5 bg-purple-400 rounded-full"></span>
+            ${t.legendDca} <strong class="text-purple-300">${fmtPct(lastDca)}</strong>
+          </span>
+        `;
+
+        datasets = [
+          {
+            label: t.legendStrategy,
+            data: stratData,
+            borderColor: '#3B82F6',
+            backgroundColor: 'rgba(59, 130, 246, 0.12)',
+            borderWidth: 2.2,
+            fill: true,
+            tension: 0.25,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          },
+          {
+            label: t.legendBh,
+            data: bhData,
+            borderColor: '#F59E0B',
+            borderDash: [5, 4],
+            borderWidth: 1.8,
+            fill: false,
+            tension: 0.25,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          },
+          {
+            label: t.legendDca,
+            data: dcaData,
+            borderColor: '#A855F7',
+            borderWidth: 1.6,
+            fill: false,
+            tension: 0.25,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          }
+        ];
+      } else {
+        const priceData = data.priceSeries.slice(startIdx);
+        const lastPrice = priceData[priceData.length - 1];
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 text-zinc-200">
+            <span class="w-3 h-0.5 bg-emerald-400 rounded-full"></span>
+            ${s.assetLabel} · <strong class="text-emerald-400">${fmtNum(lastPrice)} ${s.currency}</strong>
+          </span>
+        `;
+        datasets = [
+          {
+            label: `${s.assetLabel}`,
+            data: priceData,
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.10)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.2,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          }
+        ];
+      }
+
+      document.getElementById('chart-footer-range').textContent = `${labels[0]} — ${labels[labels.length - 1]} UTC`;
+
+      const ctx = document.getElementById('mainChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0A0A0C',
+              titleColor: '#A1A1AA',
+              bodyColor: '#F4F4F5',
+              borderColor: 'rgba(255, 255, 255, 0.14)',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 10,
+              displayColors: true,
+              callbacks: {
+                label: (context) => {
+                  const val = context.parsed.y;
+                  if (state.chartMode === 'perf') {
+                    return ` ${context.dataset.label}: ${fmtPct(val)}`;
+                  }
+                  return ` ${context.dataset.label}: ${fmtNum(val)} ${s.currency}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255, 255, 255, 0.04)' },
+              ticks: {
+                color: '#71717A',
+                maxTicksLimit: 7,
+                font: { size: 11, family: 'Inter, sans-serif' }
+              }
+            },
+            y: {
+              position: 'right',
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: {
+                color: '#71717A',
+                font: { size: 11, family: 'Inter, sans-serif' },
+                callback: (value) => state.chartMode === 'perf' ? `${value}%` : fmtNum(value, 0)
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Render Strategy Comparison Table
+    function renderComparisonTable() {
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = '';
+
+      STRATEGIES.forEach(s => {
+        const d = s[state.mode];
+        const isActive = s.id === state.strategyId;
+        const name = state.lang === 'zh' ? s.nameZh : s.nameEn;
+        const tr = document.createElement('tr');
+        tr.className = `transition-colors cursor-pointer ${isActive ? 'bg-white/[0.05]' : 'hover:bg-white/[0.03]'}`;
+        tr.innerHTML = `
+          <td class="py-3.5 px-5 font-medium text-white flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full ${s.statusDot}"></span>
+            <span>${name}</span>
+            <span class="text-[10px] font-mono text-zinc-500">${s.venue}</span>
+          </td>
+          <td class="py-3.5 px-5 text-right font-semibold ${d.totalReturn >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(d.totalReturn)}</td>
+          <td class="py-3.5 px-5 text-right text-rose-400">${fmtPct(d.maxDrawdown)}</td>
+          <td class="py-3.5 px-5 text-right ${d.cagr >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(d.cagr)}</td>
+          <td class="py-3.5 px-5 text-right text-white font-medium">${fmtNum(d.equity)} <span class="text-xs text-zinc-500">${s.currency}</span></td>
+        `;
+        tr.addEventListener('click', () => {
+          state.strategyId = s.id;
+          renderAll();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      applyI18n();
+      renderStrategyCards();
+      renderControlsAndKpis();
+      renderChart();
+      renderComparisonTable();
+    }
+
+    // Event Listeners
+    document.getElementById('lang-zh').addEventListener('click', () => {
+      state.lang = 'zh';
+      renderAll();
+    });
+    document.getElementById('lang-en').addEventListener('click', () => {
+      state.lang = 'en';
+      renderAll();
+    });
+    document.getElementById('mode-live').addEventListener('click', () => {
+      state.mode = 'live';
+      renderAll();
+    });
+    document.getElementById('mode-backtest').addEventListener('click', () => {
+      state.mode = 'backtest';
+      renderAll();
+    });
+    document.getElementById('chart-mode-perf').addEventListener('click', () => {
+      state.chartMode = 'perf';
+      renderControlsAndKpis();
+      renderChart();
+    });
+    document.getElementById('chart-mode-price').addEventListener('click', () => {
+      state.chartMode = 'price';
+      renderControlsAndKpis();
+      renderChart();
+    });
+    document.querySelectorAll('.tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.timeframe = btn.dataset.tf;
+        renderControlsAndKpis();
+        renderChart();
+      });
+    });
+
+    // Init
+    document.getElementById('brand-logo').textContent = CONFIG.brandInitial;
+    document.getElementById('brand-name').innerHTML = `${CONFIG.brandName.replace('.', '<span class="text-zinc-400">.')}</span>`;
+    document.getElementById('footer-copy').textContent = `© ${CONFIG.year} ${CONFIG.brandName}. All rights reserved.`;
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
