@@ -903,7 +903,6 @@ const DASH_STRATEGIES = [
   }
 ];
 
-
 let currentDashMode = 'backtest';
 let currentStrategyIdx = 0;
 let currentTimeframe = 'ALL';
@@ -957,8 +956,7 @@ function renderDash() {
   dashChart = new Chart(ctx, {
     type: 'line',
     data: {
-labels: active.labels.slice(-sliceCount),
-
+      labels: active.labels.slice(-sliceCount),
       datasets: [
         { label: active.name, data: data.series.slice(-sliceCount), borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, tension: 0.25, fill: true },
         { label: t.benchLabel, data: active.bench.slice(-sliceCount), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [4, 4], tension: 0.25, fill: false }
@@ -999,10 +997,9 @@ function selectStrategy(idx) {
   renderDash();
 }
 
-// Hook into EN / 繁中 toggle buttons so dashboard switches language immediately
 document.getElementById('lang-en')?.addEventListener('click', () => setTimeout(renderDash, 0));
 document.getElementById('lang-zh')?.addEventListener('click', () => setTimeout(renderDash, 0));
 document.addEventListener('DOMContentLoaded', renderDash);
 </script>
-
+</body>
 </html>
