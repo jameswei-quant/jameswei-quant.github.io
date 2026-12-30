@@ -215,42 +215,6 @@
           <span data-i18n="projectsEyebrow" class="text-xs font-mono uppercase tracking-widest text-sky-400">Selected Works</span>
 
 
-          <!-- ===== 量化策略與實盤對比儀表板 (新增在作品集上方) ===== -->
-<section id="strategy-dashboard" class="max-w-6xl mx-auto px-6 py-12">
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-    <div>
-      <h2 class="text-2xl font-bold text-white tracking-tight">策略與實盤對比</h2>
-      <p class="text-sm text-gray-400 mt-1">Strategy vs. Live Performance Dashboard</p>
-    </div>
-    <!-- 實盤 / 回測切換 -->
-    <div class="inline-flex bg-white/5 p-1 rounded-xl border border-white/10">
-      <button onclick="switchDashMode('live')" id="btn-live" class="px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-black transition">實盤 Live</button>
-      <button onclick="switchDashMode('backtest')" id="btn-backtest" class="px-4 py-1.5 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition">回測 Backtest</button>
-    </div>
-  </div>
-
-  <!-- 4 張策略卡片 -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="dash-cards"></div>
-
-  <!-- KPI 指標列 -->
-  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5 mb-6" id="dash-kpis"></div>
-
-  <!-- 圖表容器 -->
-  <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5">
-    <div class="flex items-center justify-between mb-4">
-      <span class="text-sm font-medium text-gray-300" id="dash-chart-title">累積報酬對比 (%)</span>
-      <div class="flex gap-1.5">
-        <button onclick="switchTimeframe('ALL')" class="tf-btn px-2.5 py-1 text-xs rounded-md bg-white text-black">全部</button>
-        <button onclick="switchTimeframe('1Y')" class="tf-btn px-2.5 py-1 text-xs rounded-md text-gray-400 hover:text-white">1年</button>
-        <button onclick="switchTimeframe('3Y')" class="tf-btn px-2.5 py-1 text-xs rounded-md text-gray-400 hover:text-white">3年</button>
-      </div>
-    </div>
-    <div class="h-72 w-full">
-      <canvas id="strategyChart"></canvas>
-    </div>
-  </div>
-</section>
-<!-- ===== 儀表板區塊結束 ===== -->
 
           <h2 data-i18n="projectsTitle" class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Featured Projects</h2>
           <p data-i18n="projectsSubtitle" class="mt-2 text-slate-400 text-sm sm:text-base">Click any card to inspect architecture, implementation highlights, and code snippets.</p>
