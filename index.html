@@ -554,6 +554,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
 
     const DASH_I18N = {
       en: {
+        useBtn: 'Use Strategy →',
         title: 'Strategy vs. Live Comparison',
         subtitle: 'Quantitative Backtest & Live Tracking',
         live: 'Live',
@@ -568,6 +569,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         benchLabel: 'Buy & Hold'
       },
       zh: {
+        useBtn: '使用策略 →',
         title: '策略與實盤對比',
         subtitle: '量化回測與實盤追蹤',
         live: '實盤 Live',
@@ -696,20 +698,28 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       const active = DASH_STRATEGIES[currentStrategyIdx];
       const data = active[currentDashMode];
 
-      document.getElementById('dash-cards').innerHTML = DASH_STRATEGIES.map((s, i) => {
-        const d = s[currentDashMode];
-        const isSel = i === currentStrategyIdx;
-        return `
-          <button onclick="selectStrategy(${i})" class="text-left p-5 rounded-2xl border transition ${isSel ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'}">
-            <div class="flex justify-between items-center gap-2 mb-3">
-              <span class="font-semibold text-white text-base whitespace-nowrap">${s.name}</span>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-gray-300 whitespace-nowrap">${s.tag[lang]}</span>
-            </div>
-            <div class="text-2xl font-bold text-white whitespace-nowrap">${d.equity} <span class="text-xs font-normal text-gray-400">USD</span></div>
-            <div class="text-xs text-gray-400 mt-2">• ${d.status[lang]}</div>
-          </button>
-        `;
-      }).join('');
+        document.getElementById('dash-cards').innerHTML = DASH_STRATEGIES.map((s, i) => {
+     const d = s[currentDashMode];
+     const isSel = i === currentStrategyIdx;
+     return `
+       <div onclick="selectStrategy(${i})" role="button" tabindex="0" class="cursor-pointer text-left p-5 rounded-2xl border transition flex flex-col justify-between ${isSel ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'}">
+         <div>
+           <div class="flex justify-between items-center gap-2 mb-3">
+             <span class="font-semibold text-white text-base whitespace-nowrap">${s.name}</span>
+             <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-gray-300 whitespace-nowrap">${s.tag[lang]}</span>
+           </div>
+           <div class="text-2xl font-bold text-white whitespace-nowrap">${d.equity} <span class="text-xs font-normal text-gray-400">USD</span></div>
+         </div>
+         <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-white/[0.06]">
+           <span class="text-xs text-gray-400 truncate">• ${d.status[lang]}</span>
+           <button type="button" onclick="event.stopPropagation(); openUseStrategyModal(${i})" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500 hover:text-slate-950 transition-all">
+             ${t.useBtn}
+           </button>
+         </div>
+       </div>
+     `;
+   }).join('');
+
 
       document.getElementById('dash-kpis').innerHTML = `
         <div><div class="text-xs text-gray-400">${t.kpiEquity}</div><div class="text-lg font-bold text-white mt-1">${data.equity}</div></div>
@@ -768,6 +778,32 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       currentStrategyIdx = idx;
       renderDash();
     }
+     function openUseStrategyModal(idx) {
+   const active = DASH_STRATEGIES[idx];
+   const isZh = currentLang === 'zh';
+
+   const mapProject = {
+     'btc-sma': 'btc-sma-backtest',
+     'btc-ema': 'btc-leveraged-trend-kelly',
+     'spy-sma': 'ibkr-spy-bot'
+   };
+   const target = projects.find(p => p.id === mapProject[active.id]);
+   if (target) {
+     openModal(target);
+     return;
+   }
+
+   modalContent.innerHTML = `
+     <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-medium border border-sky-500/20 bg-sky-500/10 text-sky-400 mb-3">${isZh ? '基準對照' : 'Benchmark'}</span>
+     <h3 class="text-2xl font-bold text-white leading-snug">${active.name}</h3>
+     <p class="mt-4 text-sm text-slate-300 leading-relaxed">${isZh ? '這是買入持有（Buy & Hold）基準，用來衡量主動趨勢策略是否真的跑贏大盤。你可以直接複製其他策略的程式碼到 Google Colab 測試。' : 'This is the Buy & Hold benchmark used to evaluate whether active trend-following strategies outperform the market. You can copy the strategy code into Google Colab to run your own backtest.'}</p>
+     <a href="#contact" onclick="closeModal()" class="inline-flex items-center gap-1.5 mt-6 px-4 py-2 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition-colors">${isZh ? '聯絡我一起交流 →' : 'Get in Touch →'}</a>
+   `;
+   modal.classList.remove('hidden');
+   modal.classList.add('flex');
+   document.body.style.overflow = 'hidden';
+ }
+
 
     function renderProjects(filter = 'all') {
       currentFilter = filter;
