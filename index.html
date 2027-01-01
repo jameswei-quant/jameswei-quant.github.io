@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WTS | Builder &amp; Quantitative Developer</title>
+  <title>James Wei | Builder &amp; Quantitative Developer</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -97,10 +97,10 @@
   <!-- 1. Sticky Navbar -->
   <header class="sticky top-0 z-40 w-full border-b border-white/[0.06] bg-[#06080D]/80 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
-  <img src="Gemini_Generated_Image.png" alt="James Wei Logo" class="w-8 h-8 rounded-lg object-contain">
-  <span id="nav-brand-name" class="font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">James Wei<span class="text-sky-400">.</span></span>
-</a>
+           <a href="#" class="flex items-center group">
+        <span id="nav-brand-name" class="text-lg font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">James Wei<span class="text-sky-400">.</span></span>
+      </a>
+
 
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
@@ -265,8 +265,8 @@
   <footer id="contact" class="relative z-10 border-t border-white/[0.06] bg-[#04060A]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="text-center sm:text-left">
-        <p id="footer-brand" class="font-semibold text-white tracking-tight">WTS<span class="text-sky-400">.</span></p>
-        <p id="footer-copyright" class="text-xs text-slate-500 mt-1">&copy; 2026 WTS. Minimal dark portfolio.</p>
+        <p id="footer-brand" class="font-semibold text-white tracking-tight">James Wei<span class="text-sky-400">.</span></p>
+        <p id="footer-copyright" class="text-xs text-slate-500 mt-1">&copy; © 2026 James Wei Minimal dark portfolio.</p>
       </div>
 
       <div class="flex items-center gap-6 text-sm text-slate-400">
@@ -289,16 +289,16 @@
 
   <!-- Unified Application Script -->
   <script>
-    function initConfig() {
-      // document.getElementById('nav-brand-badge').textContent = CONFIG.brandInitial;
-      document.getElementById('nav-brand-name').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
-      document.getElementById('footer-brand').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
-      document.getElementById('link-github').href = CONFIG.githubUrl;
-      document.getElementById('link-x').href = CONFIG.xUrl;
-      document.getElementById('link-email').href = `mailto:${CONFIG.email}`;
-    }
+    const CONFIG = {
+      brandName: 'James Wei',
+      brandInitial: 'JW',
+      displayName: 'James Wei',
+      githubUrl: 'https://github.com/jameswei-quant',
+      xUrl: 'https://x.com/home',
+      email: 'a0919801917@gmail.com',
+      year: '2026'
+    };
 
-    }
 
 
     const i18n = {
@@ -649,7 +649,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     const langZhBtn = document.getElementById('lang-zh');
 
     function initConfig() {
-      document.getElementById('nav-brand-badge').textContent = CONFIG.brandInitial;
+      
       document.getElementById('nav-brand-name').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
       document.getElementById('footer-brand').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
       document.getElementById('link-github').href = CONFIG.githubUrl;
