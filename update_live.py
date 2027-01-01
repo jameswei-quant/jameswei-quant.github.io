@@ -24,11 +24,19 @@ def calc_metrics(close: pd.Series, signal: pd.Series, fee_rate: float, start_cap
     days = max((close.index[-1] - close.index[0]).days, 1)
     cagr = ((equity.iloc[-1] / start_capital) ** (365.0 / days) - 1.0) * 100.0
 
-    # 取最多 12 個等距點給網頁 Chart.js 畫圖
-    idx = np.linspace(0, len(close) - 1, min(12, len(close)), dtype=int)
-    labels = [close.index[i].strftime("%Y-%m") for i in idx]
-    series = [round(((equity.iloc[i] / start_capital) - 1.0) * 100.0, 2) for i in idx]
-    bench_series = [round(((bench.iloc[i] / start_capital) - 1.0) * 100.0, 2) for i in idx]
+       # 超過半年（回測）：按「每個月」取月底淨值；短期（Live 90天）：取約 15 個點保持平滑
+    if days > 180:
+        eq_m = equity.groupby(equity.index.to_period("M")).last()
+        bn_m = bench.groupby(bench.index.to_period("M")).last()
+        labels = [str(p) for p in eq_m.index]
+        series = [round(((v / start_capital) - 1.0) * 100.0, 2) for v in eq_m.values]
+        bench_series = [round(((v / start_capital) - 1.0) * 100.0, 2) for v in bn_m.values]
+    else:
+        idx = np.linspace(0, len(close) - 1, min(15, len(close)), dtype=int)
+        labels = [close.index[i].strftime("%m-%d") for i in idx]
+        series = [round(((equity.iloc[i] / start_capital) - 1.0) * 100.0, 2) for i in idx]
+        bench_series = [round(((bench.iloc[i] / start_capital) - 1.0) * 100.0, 2) for i in idx]
+
 
     return {
         "equity": f"{equity.iloc[-1]:,.2f}",
