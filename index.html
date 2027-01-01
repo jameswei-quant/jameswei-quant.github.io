@@ -205,49 +205,50 @@
 
     <!-- 4. Tech Stack Section -->
     <section id="stack" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06]">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span data-i18n="stackEyebrow" class="text-xs font-mono uppercase tracking-widest text-emerald-400">Toolkit</span>
-        <h2 data-i18n="stackTitle" class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Core Technologies</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="glass-card rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 font-mono font-bold text-sm">Py</div>
-            <h3 data-i18n="stackCat1" class="text-lg font-semibold text-white">Quant &amp; Automation</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-left">
+        <!-- Card 1 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 font-mono font-bold text-sm">Py</div>
+            <h3 data-i18n="stackCat1" class="text-base lg:text-lg font-semibold text-white leading-tight">Quant &amp; Automation</h3>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Event-Driven Backtesting</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Slippage &amp; Fee Modeling</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">ib_async (REST/WS)</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Kelly Risk Sizing</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Event-Driven Backtesting</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Slippage &amp; Fee Modeling</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">ib_async (REST/WS)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Kelly Risk Sizing</span>
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-mono font-bold text-sm">fx</div>
-            <h3 data-i18n="stackCat2" class="text-lg font-semibold text-white">Data &amp; Visuals</h3>
+        <!-- Card 2 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-mono font-bold text-sm">fx</div>
+            <h3 data-i18n="stackCat2" class="text-base lg:text-lg font-semibold text-white leading-tight">Data &amp; Visuals</h3>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Time-Series Pipelines</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Vectorized Computation</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Equity &amp; Drawdown Viz</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Log-Scale Modeling</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Time-Series Pipelines</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Vectorized Computation</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Equity &amp; Drawdown Viz</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Log-Scale Modeling</span>
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm">C++</div>
-            <h3 data-i18n="stackCat3" class="text-lg font-semibold text-white">Algorithms &amp; Systems</h3>
+        <!-- Card 3 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm">C++</div>
+            <h3 data-i18n="stackCat3" class="text-base lg:text-lg font-semibold text-white leading-tight">Algorithms &amp; Systems</h3>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">C++</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Memory-Efficient I/O</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">O(log n) Indexing</span>
-            <span class="px-3 py-1 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-300">Modular OOP Design</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">C++</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Memory-Efficient I/O</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">O(log n) Indexing</span>
+            <span class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap bg-white/[0.05] border border-white/10 text-slate-300">Modular OOP Design</span>
           </div>
         </div>
       </div>
+
 
     </section>
 
