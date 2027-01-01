@@ -578,21 +578,52 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     ax.plot(x, y, color='#ff4d8d', linewidth=lw, alpha=alpha)`
       },
       {
+      {
         id: 'cpp-algorithms',
         category: 'cpp',
         badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-        tags: ['C++', 'Data Structures', 'Optimization', 'OOP'],
+        tags: ['C++17', 'pybind11', 'RiskGuard', 'pytest'],
+        repoUrl: 'https://github.com/jameswei-quant/quant-risk-engine',
         zh: {
           categoryLabel: '系統與演算法',
-          title: 'C++ 演算法與系統專案',
-          subtitle: '排序、搜尋、檔案 I/O 與物件導向設計',
-          summary: '一系列結構清晰的 C++ 實作專案，涵蓋經典搜尋與排序演算法、穩健的檔案讀寫資料流程、實用計算工具以及具備運算子多載的物件導向類別設計。',
+          title: 'C++ 事件驅動回測核心與 RiskGuard 風控',
+          subtitle: 'pybind11 加速 36.3x · 確定性熔斷護欄',
+          summary: '以 C++17（-O3）與 pybind11 打造的 O(N) 事件驅動回測核心，搭配獨立可測試的 RiskGuard 風控模組，在 100 萬筆 K 線測試中僅需 6.3 毫秒（較純 Python 快 36.3 倍）。',
           highlights: [
-            '實作選擇排序（Selection Sort）與 O(log n) 二元搜尋（Binary Search），並支援檔案陣列讀取與報告輸出。',
-            '設計完整的 OOP 類別，包含建構子、拷貝建構子與多載運算子（+, -, ==）。',
-            '建立具備輸入驗證與格式化輸出的命令列實用工具。'
+            '【極致效能】100 萬筆 K 線逐筆撮合僅耗時 0.0063s（純 Python 為 0.2297s），加速 36.3 倍且交易筆數 100% 對齊。',
+            '【防前視偏誤】C++ 核心嚴格分離訊號產生與部位結算，並採用 O(1) 滑動視窗更新均線。',
+            '【確定性風控】獨立 RiskGuard 模組內建單日回撤熔斷、槓桿上限與防胖手指保護，並通過 pytest 極端行情驗證。'
           ]
         },
+        en: {
+          categoryLabel: 'Systems',
+          title: 'C++ Event-Driven Backtest Core & RiskGuard',
+          subtitle: '36.3x Faster via pybind11 · Pre-Trade Circuit Breaker',
+          summary: 'An O(N) C++17 (-O3) event-driven backtesting core exposed to Python via pybind11, paired with a deterministic RiskGuard module. Processes 1M bars in 6.3ms (36.3x faster than pure Python).',
+          highlights: [
+            'Verified Benchmark: Processed 1,000,000 bars in 0.0063s vs. 0.2297s in pure Python (36.3x speedup, 19,467 identical trades).',
+            'O(1) Rolling Execution: Strict causal signal lag with constant-time moving average updates and turnover fee modeling.',
+            'Deterministic RiskGuard: Enforces daily drawdown circuit breakers, leverage caps, and fat-finger limits with pytest coverage.'
+          ]
+        },
+        codeSnippet: `for (int i = 0; i < n; ++i) {
+    if (i > 0 && pos > 0.0) {
+        double ret = (closes[i] - closes[i - 1]) / closes[i - 1];
+        equity *= (1.0 + pos * ret);
+    }
+    fast_sum += closes[i]; slow_sum += closes[i];
+    if (i >= fast_win) fast_sum -= closes[i - fast_win];
+    if (i >= slow_win) slow_sum -= closes[i - slow_win];
+    if (i >= slow_win - 1) {
+        double target = (fast_sum / fast_win > slow_sum / slow_win) ? 1.0 : 0.0;
+        if (target != pos) {
+            equity *= (1.0 - std::abs(target - pos) * fee_rate);
+            pos = target; trades++;
+        }
+    }
+}`
+      }
+
         en: {
           categoryLabel: 'Systems',
           title: 'C++ Algorithms & Systems Projects',
