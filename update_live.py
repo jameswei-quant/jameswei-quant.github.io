@@ -9,7 +9,7 @@ import yfinance as yf
 os.makedirs("data", exist_ok=True)
 
 
-def calc_metrics(close: pd.Series, signal: pd.Series, fee_rate: float, start_capital: float = 10000.0):
+def calc_metrics(close: pd.Series, signal: pd.Series, fee_rate: float, start_capital: float = 10000.0, ann_factor: int = 365):
     ret = close.pct_change().fillna(0.0)
     pos = signal.shift(1).fillna(0.0)  # 防前視偏誤
     turnover = pos.diff().abs().fillna(0.0)
@@ -24,7 +24,24 @@ def calc_metrics(close: pd.Series, signal: pd.Series, fee_rate: float, start_cap
     days = max((close.index[-1] - close.index[0]).days, 1)
     cagr = ((equity.iloc[-1] / start_capital) ** (365.0 / days) - 1.0) * 100.0
 
-       # 超過半年（回測）：按「每個月」取月底淨值；短期（Live 90天）：取約 15 個點保持平滑
+    # --- 新增：機構級風險調整後指標 ---
+    std = strat_ret.std()
+    sharpe = (strat_ret.mean() / std) * np.sqrt(ann_factor) if std > 0 else 0.0
+
+    downside = strat_ret[strat_ret < 0]
+    down_std = downside.std()
+    sortino = (strat_ret.mean() / down_std) * np.sqrt(ann_factor) if len(downside) > 1 and down_std > 0 else 0.0
+
+    calmar = (cagr / abs(mdd)) if abs(mdd) > 0 else 0.0
+
+    # 持倉期間的日勝率與盈虧比 (Profit Factor)
+    active_ret = strat_ret[pos != 0]
+    win_rate = (active_ret > 0).mean() * 100.0 if len(active_ret) > 0 else 0.0
+    gross_profit = active_ret[active_ret > 0].sum()
+    gross_loss = abs(active_ret[active_ret < 0].sum())
+    profit_factor = (gross_profit / gross_loss) if gross_loss > 0 else 0.0
+
+    # 超過半年（回測）：按「每個月」取月底淨值；短期（Live 90天）：取約 15 個點
     if days > 180:
         eq_m = equity.groupby(equity.index.to_period("M")).last()
         bn_m = bench.groupby(bench.index.to_period("M")).last()
@@ -37,18 +54,22 @@ def calc_metrics(close: pd.Series, signal: pd.Series, fee_rate: float, start_cap
         series = [round(((equity.iloc[i] / start_capital) - 1.0) * 100.0, 2) for i in idx]
         bench_series = [round(((bench.iloc[i] / start_capital) - 1.0) * 100.0, 2) for i in idx]
 
-
     return {
         "equity": f"{equity.iloc[-1]:,.2f}",
         "ret": f"{cum_ret:+,.2f}%",
         "mdd": f"{abs(mdd):.2f}%",
         "cagr": f"{cagr:+.2f}%",
         "fee": f"{fee_rate * 100:.2f}%",
+        "sharpe": f"{sharpe:.2f}",
+        "sortino": f"{sortino:.2f}",
+        "calmar": f"{calmar:.2f}",
+        "win_pf": f"{win_rate:.1f}% / {profit_factor:.2f}",
         "last_signal": int(signal.iloc[-1]),
         "labels": labels,
         "series": series,
         "bench": bench_series,
     }
+
 
 
 def download_close(ticker: str, start: str) -> pd.Series:
@@ -71,7 +92,7 @@ def main():
     # 計算完整回測數據
     s_btc_sma = calc_metrics(btc, btc_sma_sig, fee_rate=0.001)
     s_btc_ema = calc_metrics(btc, btc_ema_sig, fee_rate=0.0005)
-    s_spy_sma = calc_metrics(spy, spy_sma_sig, fee_rate=0.0001)
+    s_spy_sma = calc_metrics(spy, spy_sma_sig, fee_rate=0.0001, ann_factor=252)
     s_btc_bh = calc_metrics(btc, btc_bh_sig, fee_rate=0.0)
 
     # 近 90 天當作模擬 Live 追蹤
@@ -79,7 +100,9 @@ def main():
     spy_90 = spy.iloc[-90:]
     l_btc_sma = calc_metrics(btc_90, btc_sma_sig.iloc[-90:], fee_rate=0.001, start_capital=5000.0)
     l_btc_ema = calc_metrics(btc_90, btc_ema_sig.iloc[-90:], fee_rate=0.0005, start_capital=5000.0)
-    l_spy_sma = calc_metrics(spy_90, spy_sma_sig.iloc[-90:], fee_rate=0.0001, start_capital=5000.0)
+    l_spy_sma = calc_metrics(spy_90, spy_sma_sig.iloc[-90:], fee_rate=0.0001, start_capital=5000.0, ann_factor=252)
+```[cite: 13]
+
     l_btc_bh = calc_metrics(btc_90, btc_bh_sig.iloc[-90:], fee_rate=0.0, start_capital=5000.0)
 
     def sig_text(val: int):
