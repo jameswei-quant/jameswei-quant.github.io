@@ -738,31 +738,58 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         <div><div class="text-xs text-gray-400">${t.kpiFee}</div><div class="text-lg font-bold text-white mt-1">${data.fee}</div></div>
       `;
 
-      let sliceCount = active.labels.length;
-      if (currentTimeframe === '3Y') sliceCount = 3;
-      if (currentTimeframe === '1Y') sliceCount = 2;
+          const chartLabels = data.labels || active.labels;
+      const chartBench = data.bench || active.bench;
+
+      let sliceCount = chartLabels.length;
+      if (currentDashMode === 'backtest') {
+        if (currentTimeframe === '3Y') sliceCount = 36;
+        if (currentTimeframe === '1Y') sliceCount = 12;
+      }
 
       const ctx = document.getElementById('strategyChart').getContext('2d');
       if (dashChart) dashChart.destroy();
       dashChart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: active.labels.slice(-sliceCount),
+          labels: chartLabels.slice(-sliceCount),
           datasets: [
-            { label: active.name, data: data.series.slice(-sliceCount), borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, tension: 0.25, fill: true },
-            { label: t.benchLabel, data: active.bench.slice(-sliceCount), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [4, 4], tension: 0.25, fill: false }
+            {
+              label: active.name,
+              data: data.series.slice(-sliceCount),
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59,130,246,0.1)',
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0.25,
+              fill: true
+            },
+            {
+              label: t.benchLabel,
+              data: chartBench.slice(-sliceCount),
+              borderColor: '#f59e0b',
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.25,
+              fill: false
+            }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
           plugins: { legend: { labels: { color: '#d1d5db' } } },
           scales: {
-            x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            x: { ticks: { color: '#9ca3af', maxTicksLimit: 10 }, grid: { color: 'rgba(255,255,255,0.05)' } },
             y: { ticks: { color: '#9ca3af', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.05)' } }
           }
         }
       });
+
     }
 
     function switchDashMode(mode) {
