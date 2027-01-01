@@ -109,6 +109,8 @@
 
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#research" class="hover:text-white transition-colors">Research</a>
+
         <a href="#projects" data-i18n="navProjects" class="hover:text-white transition-colors">Projects</a>
         <a href="#stack" data-i18n="navStack" class="hover:text-white transition-colors">Stack</a>
         <a href="#about" data-i18n="navAbout" class="hover:text-white transition-colors">About</a>
@@ -170,7 +172,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="dash-cards"></div>
 
       <!-- KPI Row -->
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5 mb-6" id="dash-kpis"></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5 mb-6" id="dash-kpis"></div>
 
       <!-- Chart -->
       <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
@@ -433,7 +435,7 @@
         category: 'quant',
         badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
         tags: ['Python', 'OKX Fees', 'Kelly Criterion', 'Backtesting'],
-        repoUrl: 'https://github.com/quntlab/quntlab.github.io/blob/main/okx_btc_bot.py',
+        repoUrl: 'https://jameswei-quant/jameswei-quant.github.io',
 
         zh: {
           categoryLabel: '量化與交易',
@@ -467,7 +469,7 @@
       },
       {
         id: 'btc-sma-backtest',
-        repoUrl: 'https://github.com/quntlab/quntlab.github.io/blob/main/ibkr_spy_bot.py',
+        repoUrl: 'https://jameswei-quant/jameswei-quant.github.io',
 
         category: 'quant',
         badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
@@ -629,6 +631,11 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         kpiMdd: 'Max Drawdown',
         kpiCagr: 'CAGR',
         kpiFee: 'Fee / Slippage',
+             kpiSharpe: 'Sharpe Ratio',
+     kpiSortino: 'Sortino Ratio',
+     kpiCalmar: 'Calmar Ratio',
+     kpiWinPf: 'Win Rate / PF',
+
         benchLabel: 'Buy & Hold'
       },
       zh: {
@@ -639,6 +646,11 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         backtest: '回測 Backtest',
         chartTitle: '累積報酬對比 (%)',
         tfAll: '全部', tf3Y: '3年', tf1Y: '1年',
+             kpiSharpe: '夏普比率 (Sharpe)',
+     kpiSortino: '索提諾比率 (Sortino)',
+     kpiCalmar: '卡瑪比率 (Calmar)',
+     kpiWinPf: '日勝率 / 盈虧比',
+
         kpiEquity: '期末淨值',
         kpiRet: '累積報酬',
         kpiMdd: '最大回撤',
@@ -784,13 +796,17 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
    }).join('');
 
 
-      document.getElementById('dash-kpis').innerHTML = `
+           document.getElementById('dash-kpis').innerHTML = `
         <div><div class="text-xs text-gray-400">${t.kpiEquity}</div><div class="text-lg font-bold text-white mt-1">${data.equity}</div></div>
         <div><div class="text-xs text-gray-400">${t.kpiRet}</div><div class="text-lg font-bold text-emerald-400 mt-1">${data.ret}</div></div>
-        <div><div class="text-xs text-gray-400">${t.kpiMdd}</div><div class="text-lg font-bold text-white mt-1">${data.mdd}</div></div>
         <div><div class="text-xs text-gray-400">${t.kpiCagr}</div><div class="text-lg font-bold text-emerald-400 mt-1">${data.cagr}</div></div>
-        <div><div class="text-xs text-gray-400">${t.kpiFee}</div><div class="text-lg font-bold text-white mt-1">${data.fee}</div></div>
+        <div><div class="text-xs text-gray-400">${t.kpiMdd}</div><div class="text-lg font-bold text-rose-400 mt-1">${data.mdd}</div></div>
+        <div><div class="text-xs text-gray-400">${t.kpiSharpe}</div><div class="text-lg font-bold text-sky-400 mt-1">${data.sharpe || '—'}</div></div>
+        <div><div class="text-xs text-gray-400">${t.kpiSortino}</div><div class="text-lg font-bold text-sky-400 mt-1">${data.sortino || '—'}</div></div>
+        <div><div class="text-xs text-gray-400">${t.kpiCalmar}</div><div class="text-lg font-bold text-white mt-1">${data.calmar || '—'}</div></div>
+        <div><div class="text-xs text-gray-400">${t.kpiWinPf}</div><div class="text-lg font-bold text-white mt-1">${data.win_pf || '—'}</div></div>
       `;
+
 
           const chartLabels = data.labels || active.labels;
       const chartBench = data.bench || active.bench;
