@@ -109,7 +109,7 @@
 
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                <a href="#research" class="hover:text-white transition-colors">Research</a>
+        <a href="#research" data-i18n="navResearch" class="hover:text-white transition-colors">Research</a>
 
         <a href="#projects" data-i18n="navProjects" class="hover:text-white transition-colors">Projects</a>
         <a href="#stack" data-i18n="navStack" class="hover:text-white transition-colors">Stack</a>
@@ -189,12 +189,13 @@
         </div>
       </div>
     </section>
+
     <!-- Research & Lab Notes -->
     <section id="research" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06]">
       <div class="mb-12">
-        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Empirical Studies</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Research &amp; Lab Notes</h2>
-        <p class="mt-2 text-slate-400 text-sm sm:text-base">Documenting friction drag, leverage breakdown regimes, and failure cases—not just peak backtest returns.</p>
+        <span data-i18n="resEyebrow" class="text-xs font-mono uppercase tracking-widest text-emerald-400">Empirical Studies</span>
+        <h2 data-i18n="resTitle" class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Research &amp; Lab Notes</h2>
+        <p data-i18n="resSubtitle" class="mt-2 text-slate-400 text-sm sm:text-base">Documenting friction drag, leverage breakdown regimes, and failure cases—not just peak backtest returns.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -202,42 +203,42 @@
         <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">Friction Modeling</span>
+              <span data-i18n="res1Badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">Friction Modeling</span>
               <span>Note #01 · 2026</span>
             </div>
-            <h3 class="text-xl font-semibold text-white leading-snug">How Perpetual Funding Rates (10.95%–20%) Erode Leveraged BTC Compounding</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            <h3 data-i18n="res1Title" class="text-xl font-semibold text-white leading-snug">How Perpetual Funding Rates (10.95%–20%) Erode Leveraged BTC Compounding</h3>
+            <p data-i18n="res1Desc" class="mt-3 text-sm text-slate-400 leading-relaxed">
               Stress-testing BTC EMA 12/26 across 2016–2026 under OKX Maker/Taker fees and elevated bull-market funding rates.
             </p>
             <ul class="mt-4 space-y-2 text-xs text-slate-300 border-t border-white/[0.06] pt-4">
-              <li><strong class="text-white">Key Finding:</strong> Above 2x leverage, annualized funding drag of 15%–20% compounds faster than trend alpha during choppy sideways regimes.</li>
-              <li><strong class="text-rose-400">Failure Case:</strong> 3x EMA 5/13 suffers severe whipsaw decay in 2022–2023 range-bound markets, underperforming 1x spot despite higher turnover.</li>
+              <li><strong data-i18n="resKeyFinding" class="text-white">Key Finding:</strong> <span data-i18n="res1Finding">Above 2x leverage, annualized funding drag of 15%–20% compounds faster than trend alpha during choppy sideways regimes.</span></li>
+              <li><strong data-i18n="resFailureCase" class="text-rose-400">Failure Case:</strong> <span data-i18n="res1Failure">3x EMA 5/13 suffers severe whipsaw decay in 2022–2023 range-bound markets, underperforming 1x spot despite higher turnover.</span></li>
             </ul>
           </div>
-          <!-- 之後在 Colab 匯出圖片放進 research/funding_drag.png 即可把下面註解打開 -->
-          <!-- <img src="./research/funding_drag.png" alt="Funding Rate Drag Chart" class="mt-5 rounded-xl border border-white/10 w-full"> -->
         </article>
 
         <!-- Note 2 -->
         <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Risk &amp; Sizing</span>
+              <span data-i18n="res2Badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Risk &amp; Sizing</span>
               <span>Note #02 · 2026</span>
             </div>
-            <h3 class="text-xl font-semibold text-white leading-snug">Kelly Leverage Breakdown Across Volatility Regimes (BTC vs. SPY)</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            <h3 data-i18n="res2Title" class="text-xl font-semibold text-white leading-snug">Kelly Leverage Breakdown Across Volatility Regimes (BTC vs. SPY)</h3>
+            <p data-i18n="res2Desc" class="mt-3 text-sm text-slate-400 leading-relaxed">
               Comparing full-Kelly vs. fractional-Kelly (0.25x–0.5x) sizing when asset volatility shifts between low-vol equity ETFs and high-vol crypto.
             </p>
             <ul class="mt-4 space-y-2 text-xs text-slate-300 border-t border-white/[0.06] pt-4">
-              <li><strong class="text-white">Key Finding:</strong> Full Kelly assumes stationary variance; in fat-tailed crypto drawdowns, exceeding half-Kelly sharply degrades Calmar Ratio.</li>
-              <li><strong class="text-rose-400">Failure Case:</strong> Applying 2x–3x leverage to SPY SMA 20/60 increases drawdown depth disproportionately during macro shock gaps (2020, 2022).</li>
+              <li><strong data-i18n="resKeyFinding" class="text-white">Key Finding:</strong> <span data-i18n="res2Finding">Full Kelly assumes stationary variance; in fat-tailed crypto drawdowns, exceeding half-Kelly sharply degrades Calmar Ratio.</span></li>
+              <li><strong data-i18n="resFailureCase" class="text-rose-400">Failure Case:</strong> <span data-i18n="res2Failure">Applying 2x–3x leverage to SPY SMA 20/60 increases drawdown depth disproportionately during macro shock gaps (2020, 2022).</span></li>
             </ul>
           </div>
-          <!-- <img src="./research/kelly_regime.png" alt="Kelly Leverage Regime Chart" class="mt-5 rounded-xl border border-white/10 w-full"> -->
         </article>
       </div>
     </section>
+
+          </div>
+    
 
     <!-- 3. Interactive Project Showcase -->
     <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06]">
@@ -360,6 +361,23 @@
 
     const i18n = {
       zh: {
+                navResearch: '研究筆記',
+        resEyebrow: '實證研究',
+        resTitle: '研究與實驗筆記',
+        resSubtitle: '記錄真實交易摩擦、槓桿失效區間與失敗案例——而非只展示最佳回測報酬。',
+        resKeyFinding: '核心發現：',
+        resFailureCase: '失敗案例：',
+        res1Badge: '摩擦成本模型',
+        res1Title: '永續合約資金費率（10.95%–20%）如何侵蝕 BTC 槓桿複利',
+        res1Desc: '在 OKX Maker/Taker 手續費與牛市高資金費率環境下，跨 2016–2026 對 BTC EMA 12/26 進行壓力測試。',
+        res1Finding: '槓桿超過 2 倍後，年化 15%–20% 的資金費率損耗在盤整期複利侵蝕的速度會超過趨勢 Alpha。',
+        res1Failure: '3 倍槓桿 EMA 5/13 在 2022–2023 震盪市中承受嚴重雙巴損耗，高換手率下績效反而不如 1 倍現貨。',
+        res2Badge: '風控與部位管理',
+        res2Title: '不同波動環境下的凱利槓桿失效分析（BTC vs. SPY）',
+        res2Desc: '比較低波動美股 ETF 與高波動加密貨幣在全凱利（Full Kelly）與分數凱利（0.25x–0.5x）下的表現差異。',
+        res2Finding: '全凱利假設報酬變異數固定；在加密貨幣肥尾回撤中，超過半凱利（Half-Kelly）會讓卡瑪比率急劇惡化。',
+        res2Failure: '將 2–3 倍槓桿套用在 SPY SMA 20/60 上，在 2020 與 2022 宏觀跳空衝擊時會導致回撤深度不成比例擴大。',
+
         htmlLang: 'zh-Hant',
         pageTitle: `${CONFIG.brandName} | 開發者與量化作品集`,
         navProjects: '精選作品',
@@ -394,6 +412,23 @@
         cardInspect: '檢視詳情'
       },
       en: {
+                navResearch: 'Research',
+        resEyebrow: 'Empirical Studies',
+        resTitle: 'Research & Lab Notes',
+        resSubtitle: 'Documenting friction drag, leverage breakdown regimes, and failure cases—not just peak backtest returns.',
+        resKeyFinding: 'Key Finding:',
+        resFailureCase: 'Failure Case:',
+        res1Badge: 'Friction Modeling',
+        res1Title: 'How Perpetual Funding Rates (10.95%–20%) Erode Leveraged BTC Compounding',
+        res1Desc: 'Stress-testing BTC EMA 12/26 across 2016–2026 under OKX Maker/Taker fees and elevated bull-market funding rates.',
+        res1Finding: 'Above 2x leverage, annualized funding drag of 15%–20% compounds faster than trend alpha during choppy sideways regimes.',
+        res1Failure: '3x EMA 5/13 suffers severe whipsaw decay in 2022–2023 range-bound markets, underperforming 1x spot despite higher turnover.',
+        res2Badge: 'Risk & Sizing',
+        res2Title: 'Kelly Leverage Breakdown Across Volatility Regimes (BTC vs. SPY)',
+        res2Desc: 'Comparing full-Kelly vs. fractional-Kelly (0.25x–0.5x) sizing when asset volatility shifts between low-vol equity ETFs and high-vol crypto.',
+        res2Finding: 'Full Kelly assumes stationary variance; in fat-tailed crypto drawdowns, exceeding half-Kelly sharply degrades Calmar Ratio.',
+        res2Failure: 'Applying 2x–3x leverage to SPY SMA 20/60 increases drawdown depth disproportionately during macro shock gaps (2020, 2022).',
+
         htmlLang: 'en',
         pageTitle: `${CONFIG.brandName} | Builder & Quantitative Developer`,
         navProjects: 'Projects',
