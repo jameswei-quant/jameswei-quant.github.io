@@ -98,9 +98,10 @@
   <header class="sticky top-0 z-40 w-full border-b border-white/[0.06] bg-[#06080D]/80 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
-        <span id="nav-brand-badge" class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-slate-950 font-bold text-sm tracking-tighter shadow-lg shadow-sky-500/20">W</span>
-        <span id="nav-brand-name" class="font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">WTS<span class="text-sky-400">.</span></span>
-      </a>
+  <img src="Gemini_Generated_Image.png" alt="James Wei Logo" class="w-8 h-8 rounded-lg object-contain">
+  <span id="nav-brand-name" class="font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">James Wei<span class="text-sky-400">.</span></span>
+</a>
+
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
         <a href="#projects" data-i18n="navProjects" class="hover:text-white transition-colors">Projects</a>
@@ -288,15 +289,15 @@
 
   <!-- Unified Application Script -->
   <script>
-    const CONFIG = {
-      brandName: 'WTS',
-      brandInitial: 'W',
-      displayName: 'James',
-      githubUrl: 'https://github.com/tbbv4rwdyh-spec',
-      xUrl: 'https://x.com/home',
-      email: 'a0919801917@gmail.com',
-      year: '2026'
-    };
+       function initConfig() {
+      // document.getElementById('nav-brand-badge').textContent = CONFIG.brandInitial;
+      document.getElementById('nav-brand-name').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
+      document.getElementById('footer-brand').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
+      document.getElementById('link-github').href = CONFIG.githubUrl;
+      document.getElementById('link-x').href = CONFIG.xUrl;
+      document.getElementById('link-email').href = `mailto:${CONFIG.email}`;
+    }
+
 
     const i18n = {
       zh: {
