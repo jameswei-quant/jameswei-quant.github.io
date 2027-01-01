@@ -944,6 +944,17 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     // Initialize everything cleanly once
     initConfig();
     applyLanguage('en');
+        fetch('./data/live_data.json')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data.strategies) && data.strategies.length > 0) {
+          DASH_STRATEGIES.length = 0;
+          DASH_STRATEGIES.push(...data.strategies);
+          renderDash();
+        }
+      })
+      .catch(() => {});
+
   </script>
 </body>
 </html>
