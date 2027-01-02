@@ -71,7 +71,6 @@ def calc_metrics(close: pd.Series, signal: pd.Series, fee_rate: float, start_cap
     }
 
 
-
 def download_close(ticker: str, start: str) -> pd.Series:
     df = yf.download(ticker, start=start, auto_adjust=True, progress=False)
     if isinstance(df.columns, pd.MultiIndex):
@@ -101,8 +100,6 @@ def main():
     l_btc_sma = calc_metrics(btc_90, btc_sma_sig.iloc[-90:], fee_rate=0.001, start_capital=5000.0)
     l_btc_ema = calc_metrics(btc_90, btc_ema_sig.iloc[-90:], fee_rate=0.0005, start_capital=5000.0)
     l_spy_sma = calc_metrics(spy_90, spy_sma_sig.iloc[-90:], fee_rate=0.0001, start_capital=5000.0, ann_factor=252)
-```[cite: 13]
-
     l_btc_bh = calc_metrics(btc_90, btc_bh_sig.iloc[-90:], fee_rate=0.0, start_capital=5000.0)
 
     def sig_text(val: int):
