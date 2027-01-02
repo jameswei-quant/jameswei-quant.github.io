@@ -614,6 +614,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       },
       {
       {
+          {
         id: 'cpp-algorithms',
         category: 'cpp',
         badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
@@ -630,6 +631,36 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
             '【確定性風控】獨立 RiskGuard 模組內建單日回撤熔斷、槓桿上限與防胖手指保護，並通過 pytest 極端行情驗證。'
           ]
         },
+        en: {
+          categoryLabel: 'Systems',
+          title: 'C++ Event-Driven Backtest Core & RiskGuard',
+          subtitle: '36.3x Faster via pybind11 · Pre-Trade Circuit Breaker',
+          summary: 'An O(N) C++17 (-O3) event-driven backtesting core exposed to Python via pybind11, paired with a deterministic RiskGuard module. Processes 1M bars in 6.3ms (36.3x faster than pure Python).',
+          highlights: [
+            'Verified Benchmark: Processed 1,000,000 bars in 0.0063s vs. 0.2297s in pure Python (36.3x speedup, 19,467 identical trades).',
+            'O(1) Rolling Execution: Strict causal signal lag with constant-time moving average updates and turnover fee modeling.',
+            'Deterministic RiskGuard: Enforces daily drawdown circuit breakers, leverage caps, and fat-finger limits with pytest coverage.'
+          ]
+        },
+        codeSnippet: `for (int i = 0; i < n; ++i) {
+    if (i > 0 && pos > 0.0) {
+        double ret = (closes[i] - closes[i - 1]) / closes[i - 1];
+        equity *= (1.0 + pos * ret);
+    }
+    fast_sum += closes[i]; slow_sum += closes[i];
+    if (i >= fast_win) fast_sum -= closes[i - fast_win];
+    if (i >= slow_win) slow_sum -= closes[i - slow_win];
+    if (i >= slow_win - 1) {
+        double target = (fast_sum / fast_win > slow_sum / slow_win) ? 1.0 : 0.0;
+        if (target != pos) {
+            equity *= (1.0 - std::abs(target - pos) * fee_rate);
+            pos = target; trades++;
+        }
+    }
+}`
+      }
+    ];
+
         en: {
           categoryLabel: 'Systems',
           title: 'C++ Event-Driven Backtest Core & RiskGuard',
