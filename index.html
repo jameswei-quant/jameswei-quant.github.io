@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>James Wei | Builder &amp; Quantitative Developer</title>
   <meta property="og:title" content="James Wei | Quantitative Developer & Live Strategy Dashboard">
-<meta property="og:description" content="Open-source BTC & SPY backtesting engines with anti-lookahead control, fee/slippage modeling, and daily GitHub Actions tracking.">
-<meta property="og:image" content="https://jameswei-quant.github.io/preview.png">
-<meta property="og:url" content="https://jameswei-quant.github.io/">
-<meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Open-source BTC & SPY backtesting engines with anti-lookahead control, fee/slippage modeling, and daily GitHub Actions tracking.">
+  <meta property="og:image" content="https://jameswei-quant.github.io/preview.png">
+  <meta property="og:url" content="https://jameswei-quant.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -48,7 +48,7 @@
 
     .bg-grid {
       background-size: 48px 48px;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
@@ -102,15 +102,12 @@
   <!-- 1. Sticky Navbar -->
   <header class="sticky top-0 z-40 w-full border-b border-white/[0.06] bg-[#06080D]/80 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-           <a href="#" class="flex items-center group">
+      <a href="#" class="flex items-center group">
         <span id="nav-brand-name" class="text-lg font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">James Wei<span class="text-sky-400">.</span></span>
       </a>
 
-
-
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
         <a href="#research" data-i18n="navResearch" class="hover:text-white transition-colors">Research</a>
-
         <a href="#projects" data-i18n="navProjects" class="hover:text-white transition-colors">Projects</a>
         <a href="#stack" data-i18n="navStack" class="hover:text-white transition-colors">Stack</a>
         <a href="#about" data-i18n="navAbout" class="hover:text-white transition-colors">About</a>
@@ -160,7 +157,6 @@
         <div>
           <h2 id="dash-title" class="text-2xl md:text-3xl font-bold text-white tracking-tight">Strategy vs. Live Comparison</h2>
           <p id="dash-subtitle" class="text-sm text-gray-400 mt-1">Anti-Lookahead (.shift(1)) · Fee &amp; Slippage Modeled · Multi-Regime Stress Tested</p>
-
         </div>
         <div class="inline-flex bg-white/5 p-1 rounded-xl border border-white/10 self-start md:self-auto">
           <button onclick="switchDashMode('live')" id="btn-live" class="px-4 py-1.5 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition">Live</button>
@@ -237,9 +233,6 @@
       </div>
     </section>
 
-          </div>
-    
-
     <!-- 3. Interactive Project Showcase -->
     <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06]">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -305,8 +298,6 @@
           </div>
         </div>
       </div>
-
-
     </section>
 
     <!-- 5. About Section -->
@@ -324,12 +315,12 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="text-center sm:text-left">
         <p id="footer-brand" class="font-semibold text-white tracking-tight">James Wei<span class="text-sky-400">.</span></p>
-        <p id="footer-copyright" class="text-xs text-slate-500 mt-1">&copy; © 2026 James Wei Minimal dark portfolio.</p>
+        <p id="footer-copyright" class="text-xs text-slate-500 mt-1">&copy; 2026 James Wei. Minimal dark portfolio.</p>
       </div>
 
       <div class="flex items-center gap-6 text-sm text-slate-400">
-        <a id="link-github" href="jameswei-quant/jameswei-quant.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
-        <a id="link-x" href="https://x.com/bubbleikf?s=11">X (Twitter)</a>
+        <a id="link-github" href="https://github.com/jameswei-quant" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a id="link-x" href="https://x.com/bubbleikf?s=11" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">X (Twitter)</a>
         <a id="link-email" href="mailto:a0919801917@gmail.com" class="hover:text-sky-400 transition-colors">Email</a>
       </div>
     </div>
@@ -357,11 +348,9 @@
       year: '2026'
     };
 
-
-
     const i18n = {
       zh: {
-                navResearch: '研究筆記',
+        navResearch: '研究筆記',
         resEyebrow: '實證研究',
         resTitle: '研究與實驗筆記',
         resSubtitle: '記錄真實交易摩擦、槓桿失效區間與失敗案例——而非只展示最佳回測報酬。',
@@ -377,7 +366,6 @@
         res2Desc: '比較低波動美股 ETF 與高波動加密貨幣在全凱利（Full Kelly）與分數凱利（0.25x–0.5x）下的表現差異。',
         res2Finding: '全凱利假設報酬變異數固定；在加密貨幣肥尾回撤中，超過半凱利（Half-Kelly）會讓卡瑪比率急劇惡化。',
         res2Failure: '將 2–3 倍槓桿套用在 SPY SMA 20/60 上，在 2020 與 2022 宏觀跳空衝擊時會導致回撤深度不成比例擴大。',
-
         htmlLang: 'zh-Hant',
         pageTitle: `${CONFIG.brandName} | 開發者與量化作品集`,
         navProjects: '精選作品',
@@ -412,7 +400,7 @@
         cardInspect: '檢視詳情'
       },
       en: {
-                navResearch: 'Research',
+        navResearch: 'Research',
         resEyebrow: 'Empirical Studies',
         resTitle: 'Research & Lab Notes',
         resSubtitle: 'Documenting friction drag, leverage breakdown regimes, and failure cases—not just peak backtest returns.',
@@ -428,7 +416,6 @@
         res2Desc: 'Comparing full-Kelly vs. fractional-Kelly (0.25x–0.5x) sizing when asset volatility shifts between low-vol equity ETFs and high-vol crypto.',
         res2Finding: 'Full Kelly assumes stationary variance; in fat-tailed crypto drawdowns, exceeding half-Kelly sharply degrades Calmar Ratio.',
         res2Failure: 'Applying 2x–3x leverage to SPY SMA 20/60 increases drawdown depth disproportionately during macro shock gaps (2020, 2022).',
-
         htmlLang: 'en',
         pageTitle: `${CONFIG.brandName} | Builder & Quantitative Developer`,
         navProjects: 'Projects',
@@ -470,8 +457,7 @@
         category: 'quant',
         badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
         tags: ['Python', 'OKX Fees', 'Kelly Criterion', 'Backtesting'],
-        repoUrl: 'https://jameswei-quant/jameswei-quant.github.io',
-
+        repoUrl: 'https://github.com/jameswei-quant/jameswei-quant.github.io',
         zh: {
           categoryLabel: '量化與交易',
           title: 'BTC 槓桿趨勢追蹤與凱利最佳化',
@@ -494,7 +480,6 @@
             'Risk & Execution Hygiene: Enforces .shift(1) anti-lookahead execution, daily liquidation bounds (clip(lower=-1.0)), and Kelly leverage caps.'
           ]
         },
-
         codeSnippet: `def run_strategy(sig, leverage, fee_rate, annual_funding):
     pos = sig * leverage
     turnover = pos.diff().abs().fillna(0.0)
@@ -504,8 +489,7 @@
       },
       {
         id: 'btc-sma-backtest',
-        repoUrl: 'https://jameswei-quant/jameswei-quant.github.io',
-
+        repoUrl: 'https://github.com/jameswei-quant/jameswei-quant.github.io',
         category: 'quant',
         badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
         tags: ['Python', 'pandas', 'numpy', 'matplotlib'],
@@ -531,7 +515,6 @@
             'Causal Execution: Enforces .shift(1) signal lag to strictly eliminate lookahead bias between signal generation and fills.'
           ]
         },
-
         codeSnippet: `df['SMA20'] = df['Close'].rolling(window=20).mean()
 df['SMA60'] = df['Close'].rolling(window=60).mean()
 df['Signal'] = (df['SMA20'] > df['SMA60']).astype(int)
@@ -613,8 +596,6 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     ax.plot(x, y, color='#ff4d8d', linewidth=lw, alpha=alpha)`
       },
       {
-      {
-          {
         id: 'cpp-algorithms',
         category: 'cpp',
         badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
@@ -661,59 +642,6 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       }
     ];
 
-        en: {
-          categoryLabel: 'Systems',
-          title: 'C++ Event-Driven Backtest Core & RiskGuard',
-          subtitle: '36.3x Faster via pybind11 · Pre-Trade Circuit Breaker',
-          summary: 'An O(N) C++17 (-O3) event-driven backtesting core exposed to Python via pybind11, paired with a deterministic RiskGuard module. Processes 1M bars in 6.3ms (36.3x faster than pure Python).',
-          highlights: [
-            'Verified Benchmark: Processed 1,000,000 bars in 0.0063s vs. 0.2297s in pure Python (36.3x speedup, 19,467 identical trades).',
-            'O(1) Rolling Execution: Strict causal signal lag with constant-time moving average updates and turnover fee modeling.',
-            'Deterministic RiskGuard: Enforces daily drawdown circuit breakers, leverage caps, and fat-finger limits with pytest coverage.'
-          ]
-        },
-        codeSnippet: `for (int i = 0; i < n; ++i) {
-    if (i > 0 && pos > 0.0) {
-        double ret = (closes[i] - closes[i - 1]) / closes[i - 1];
-        equity *= (1.0 + pos * ret);
-    }
-    fast_sum += closes[i]; slow_sum += closes[i];
-    if (i >= fast_win) fast_sum -= closes[i - fast_win];
-    if (i >= slow_win) slow_sum -= closes[i - slow_win];
-    if (i >= slow_win - 1) {
-        double target = (fast_sum / fast_win > slow_sum / slow_win) ? 1.0 : 0.0;
-        if (target != pos) {
-            equity *= (1.0 - std::abs(target - pos) * fee_rate);
-            pos = target; trades++;
-        }
-    }
-}`
-      }
-
-        en: {
-          categoryLabel: 'Systems',
-          title: 'C++ Algorithms & Systems Projects',
-          subtitle: 'Sorting, Searching, File I/O & OOP Systems',
-          summary: 'A suite of clean C++ implementations covering classic search and sort algorithms, robust file I/O data pipelines, utility calculators, and object-oriented class design with operator overloading.',
-          highlights: [
-            'Implemented Selection Sort and O(log n) Binary Search over file-backed integer arrays with summary reporting.',
-            'Built OOP classes featuring constructors, copy constructors, and overloaded operators (+, -, ==).',
-            'Created structured console utilities with input validation and formatted output pipelines.'
-          ]
-        },
-        codeSnippet: `int binarySearch(const int arr[], int size, int target) {
-    int left = 0, right = size - 1;
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
-        if (arr[mid] == target) return mid;
-        if (arr[mid] < target) left = mid + 1;
-        else right = mid - 1;
-    }
-    return -1;
-}`
-      }
-    ];
-
     const DASH_I18N = {
       en: {
         useBtn: 'Use Strategy →',
@@ -728,11 +656,10 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         kpiMdd: 'Max Drawdown',
         kpiCagr: 'CAGR',
         kpiFee: 'Fee / Slippage',
-             kpiSharpe: 'Sharpe Ratio',
-     kpiSortino: 'Sortino Ratio',
-     kpiCalmar: 'Calmar Ratio',
-     kpiWinPf: 'Win Rate / PF',
-
+        kpiSharpe: 'Sharpe Ratio',
+        kpiSortino: 'Sortino Ratio',
+        kpiCalmar: 'Calmar Ratio',
+        kpiWinPf: 'Win Rate / PF',
         benchLabel: 'Buy & Hold'
       },
       zh: {
@@ -743,11 +670,10 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         backtest: '回測 Backtest',
         chartTitle: '累積報酬對比 (%)',
         tfAll: '全部', tf3Y: '3年', tf1Y: '1年',
-             kpiSharpe: '夏普比率 (Sharpe)',
-     kpiSortino: '索提諾比率 (Sortino)',
-     kpiCalmar: '卡瑪比率 (Calmar)',
-     kpiWinPf: '日勝率 / 盈虧比',
-
+        kpiSharpe: '夏普比率 (Sharpe)',
+        kpiSortino: '索提諾比率 (Sortino)',
+        kpiCalmar: '卡瑪比率 (Calmar)',
+        kpiWinPf: '日勝率 / 盈虧比',
         kpiEquity: '期末淨值',
         kpiRet: '累積報酬',
         kpiMdd: '最大回撤',
@@ -815,7 +741,6 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     const langZhBtn = document.getElementById('lang-zh');
 
     function initConfig() {
-      
       document.getElementById('nav-brand-name').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
       document.getElementById('footer-brand').innerHTML = `${CONFIG.brandName}<span class="text-sky-400">.</span>`;
       document.getElementById('link-github').href = CONFIG.githubUrl;
@@ -870,30 +795,29 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       const active = DASH_STRATEGIES[currentStrategyIdx];
       const data = active[currentDashMode];
 
-        document.getElementById('dash-cards').innerHTML = DASH_STRATEGIES.map((s, i) => {
-     const d = s[currentDashMode];
-     const isSel = i === currentStrategyIdx;
-     return `
-       <div onclick="selectStrategy(${i})" role="button" tabindex="0" class="cursor-pointer text-left p-5 rounded-2xl border transition flex flex-col justify-between ${isSel ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'}">
-         <div>
-           <div class="flex justify-between items-center gap-2 mb-3">
-             <span class="font-semibold text-white text-base whitespace-nowrap">${s.name}</span>
-             <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-gray-300 whitespace-nowrap">${s.tag[lang]}</span>
-           </div>
-           <div class="text-2xl font-bold text-white whitespace-nowrap">${d.equity} <span class="text-xs font-normal text-gray-400">USD</span></div>
-         </div>
-         <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-white/[0.06]">
-           <span class="text-xs text-gray-400 truncate">• ${d.status[lang]}</span>
-           <button type="button" onclick="event.stopPropagation(); openUseStrategyModal(${i})" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500 hover:text-slate-950 transition-all">
-             ${t.useBtn}
-           </button>
-         </div>
-       </div>
-     `;
-   }).join('');
+      document.getElementById('dash-cards').innerHTML = DASH_STRATEGIES.map((s, i) => {
+        const d = s[currentDashMode];
+        const isSel = i === currentStrategyIdx;
+        return `
+          <div onclick="selectStrategy(${i})" role="button" tabindex="0" class="cursor-pointer text-left p-5 rounded-2xl border transition flex flex-col justify-between ${isSel ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'}">
+            <div>
+              <div class="flex justify-between items-center gap-2 mb-3">
+                <span class="font-semibold text-white text-base whitespace-nowrap">${s.name}</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-gray-300 whitespace-nowrap">${s.tag[lang]}</span>
+              </div>
+              <div class="text-2xl font-bold text-white whitespace-nowrap">${d.equity} <span class="text-xs font-normal text-gray-400">USD</span></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-white/[0.06]">
+              <span class="text-xs text-gray-400 truncate">• ${d.status[lang]}</span>
+              <button type="button" onclick="event.stopPropagation(); openUseStrategyModal(${i})" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500 hover:text-slate-950 transition-all">
+                ${t.useBtn}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
 
-
-           document.getElementById('dash-kpis').innerHTML = `
+      document.getElementById('dash-kpis').innerHTML = `
         <div><div class="text-xs text-gray-400">${t.kpiEquity}</div><div class="text-lg font-bold text-white mt-1">${data.equity}</div></div>
         <div><div class="text-xs text-gray-400">${t.kpiRet}</div><div class="text-lg font-bold text-emerald-400 mt-1">${data.ret}</div></div>
         <div><div class="text-xs text-gray-400">${t.kpiCagr}</div><div class="text-lg font-bold text-emerald-400 mt-1">${data.cagr}</div></div>
@@ -904,8 +828,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         <div><div class="text-xs text-gray-400">${t.kpiWinPf}</div><div class="text-lg font-bold text-white mt-1">${data.win_pf || '—'}</div></div>
       `;
 
-
-          const chartLabels = data.labels || active.labels;
+      const chartLabels = data.labels || active.labels;
       const chartBench = data.bench || active.bench;
 
       let sliceCount = chartLabels.length;
@@ -956,7 +879,6 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
           }
         }
       });
-
     }
 
     function switchDashMode(mode) {
@@ -981,39 +903,39 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       currentStrategyIdx = idx;
       renderDash();
     }
-     function openUseStrategyModal(idx) {
-   const active = DASH_STRATEGIES[idx];
-   const isZh = currentLang === 'zh';
 
-   const mapProject = {
-     'btc-sma': 'btc-sma-backtest',
-     'btc-ema': 'btc-leveraged-trend-kelly',
-     'spy-sma': 'ibkr-spy-bot'
-   };
-   const target = projects.find(p => p.id === mapProject[active.id]);
-   if (target) {
-     openModal(target);
-     return;
-   }
+    function openUseStrategyModal(idx) {
+      const active = DASH_STRATEGIES[idx];
+      const isZh = currentLang === 'zh';
 
-   modalContent.innerHTML = `
-     <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-medium border border-sky-500/20 bg-sky-500/10 text-sky-400 mb-3">${isZh ? '基準對照' : 'Benchmark'}</span>
-     <h3 class="text-2xl font-bold text-white leading-snug">${active.name}</h3>
-     <p class="mt-4 text-sm text-slate-300 leading-relaxed">${isZh ? '這是買入持有（Buy & Hold）基準，用來衡量主動趨勢策略是否真的跑贏大盤。你可以直接複製其他策略的程式碼到 Google Colab 測試。' : 'This is the Buy & Hold benchmark used to evaluate whether active trend-following strategies outperform the market. You can copy the strategy code into Google Colab to run your own backtest.'}</p>
-     <a href="#contact" onclick="closeModal()" class="inline-flex items-center gap-1.5 mt-6 px-4 py-2 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition-colors">${isZh ? '聯絡我一起交流 →' : 'Get in Touch →'}</a>
-   `;
-   modal.classList.remove('hidden');
-   modal.classList.add('flex');
-   document.body.style.overflow = 'hidden';
- }
+      const mapProject = {
+        'btc-sma': 'btc-sma-backtest',
+        'btc-ema': 'btc-leveraged-trend-kelly',
+        'spy-sma': 'ibkr-spy-bot'
+      };
+      const target = projects.find(p => p.id === mapProject[active.id]);
+      if (target) {
+        openModal(target);
+        return;
+      }
 
+      modalContent.innerHTML = `
+        <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-medium border border-sky-500/20 bg-sky-500/10 text-sky-400 mb-3">${isZh ? '基準對照' : 'Benchmark'}</span>
+        <h3 class="text-2xl font-bold text-white leading-snug">${active.name}</h3>
+        <p class="mt-4 text-sm text-slate-300 leading-relaxed">${isZh ? '這是買入持有（Buy & Hold）基準，用來衡量主動趨勢策略是否真的跑贏大盤。你可以直接複製其他策略的程式碼到 Google Colab 測試。' : 'This is the Buy & Hold benchmark used to evaluate whether active trend-following strategies outperform the market. You can copy the strategy code into Google Colab to run your own backtest.'}</p>
+        <a href="#contact" onclick="closeModal()" class="inline-flex items-center gap-1.5 mt-6 px-4 py-2 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition-colors">${isZh ? '聯絡我一起交流 →' : 'Get in Touch →'}</a>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
 
     function renderProjects(filter = 'all') {
       currentFilter = filter;
       const t = i18n[currentLang];
       grid.innerHTML = '';
       const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
-      
+
       filtered.forEach(p => {
         const loc = p[currentLang];
         const card = document.createElement('article');
@@ -1085,7 +1007,8 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
     }
-        function copySnippet(btn) {
+
+    function copySnippet(btn) {
       const codeEl = document.getElementById('modal-code-snippet');
       const code = codeEl ? codeEl.textContent : '';
       const label = btn.querySelector('span') || btn;
@@ -1107,7 +1030,6 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         setTimeout(() => { label.textContent = isZh ? '複製程式碼' : 'Copy Code'; }, 1800);
       }
     }
-
 
     function closeModal() {
       modal.classList.add('hidden');
@@ -1139,7 +1061,7 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
     // Initialize everything cleanly once
     initConfig();
     applyLanguage('en');
-        fetch('./data/live_data.json')
+    fetch('./data/live_data.json')
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && Array.isArray(data.strategies) && data.strategies.length > 0) {
@@ -1149,7 +1071,6 @@ for lw, alpha in [(12, 0.12), (6, 0.35), (2, 1.0)]:
         }
       })
       .catch(() => {});
-
   </script>
 </body>
 </html>
